@@ -55,7 +55,7 @@ button:focus-visible{outline:4px solid var(--yel);outline-offset:3px}
 .mc.no img{filter:brightness(0);opacity:.2}.mc.sel{outline:4px solid var(--yel)}
 .rar{display:inline-block;border-radius:9px;padding:1px 9px;font-size:13px;background:#e3dff5}.rR{background:#8fdcff}.rSR{background:#ffcf33}.rSSR{background:linear-gradient(90deg,#ff8ad1,#ffe35c,#7df0b2,#8fc7ff)}
 .wl{display:grid;grid-template-columns:44px 1fr auto;gap:4px 10px;align-items:center;padding:7px 0;border-bottom:1px solid #e3dff5}.wl .en{font-size:20px}
-.spk{background:#c9f0ff;border:0;border-radius:50%;width:44px;height:44px;font-size:19px;padding:0}
+.spk svg{width:26px;height:26px;display:block;margin:auto}.spk{background:#1277d6;color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:19px;padding:0}
 .lv{font-size:12px;border-radius:8px;padding:3px 8px;white-space:nowrap;background:#e3dff5}.lv3{background:#ffcf33}.lv2{background:#a4e6ff}.lvw{background:#ffbccb}
 details summary{cursor:pointer;font-size:18px;min-height:44px;display:flex;align-items:center}details.small summary{font-size:14px}
 textarea{width:100%;height:84px;border:2px solid #cfc9ea;border-radius:14px;padding:8px;font-size:12px;user-select:text;-webkit-user-select:text}
@@ -76,12 +76,12 @@ textarea{width:100%;height:84px;border:2px solid #cfc9ea;border-radius:14px;padd
 #card.ok{background:#b9ffd6;animation:pop .25s}#card.no{animation:no .3s}
 @keyframes no{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}@keyframes pop{0%{transform:scale(1.25)}}
 #w{font-size:clamp(32px,10vw,58px);line-height:1.1;min-width:0;overflow-wrap:anywhere}#w small{display:block;font-size:.46em;line-height:1.35}#w .jw{font-size:.72em;line-height:1.3;display:block}
-#spk{font-size:28px;min-width:62px;height:62px;border-radius:50%;padding:0;background:#c9f0ff;flex:none}
-#spk.look{animation:look .9s ease-in-out infinite;background:var(--yel)}@keyframes look{50%{transform:scale(1.18)}}
+#spk{width:68px;height:68px;border-radius:20px;padding:4px 0 0;background:#1277d6;color:#fff;flex:none;line-height:1.1}#spk svg{width:36px;height:36px;display:block;margin:0 auto}#spk b{font-size:14px;display:block}
+#spk.look{animation:look .9s ease-in-out infinite;background:var(--yel);color:var(--ink)}@keyframes look{50%{transform:scale(1.18)}}
 #mic{align-self:center;background:#0f0a33e0;color:#fff;border-radius:18px;padding:10px 18px;text-align:center;font-size:17px;line-height:1.5;max-width:100%}
 #lv{display:inline-block;width:14px;height:14px;border-radius:50%;background:#777;margin-right:8px;vertical-align:-1px}#lv.on{background:#4dff9d;box-shadow:0 0 0 5px #4dff9d44}
 #said{align-self:center;background:var(--yel);font-size:22px;padding:12px 30px}
-@media (max-height:560px){#app.home{min-height:330px;gap:7px}.home .sp:not(.small){min-height:0}.dock i{display:inline-block;height:auto;font-size:18px;vertical-align:middle;margin-right:5px}.dock i img{width:22px;height:22px}.dock .btn{min-height:44px}.seg button{min-height:40px}.logo{font-size:44px;margin:0}#w{font-size:32px}#spk{min-width:50px;height:50px}#hud{gap:5px}.go{font-size:24px;padding:9px}.plays{grid-template-columns:1fr 1fr}.rand{padding:5px 6px 5px 10px}.rand b{font-size:12px}.voice{min-height:36px;padding:4px 14px}}
+@media (max-height:560px){#app.home{min-height:330px;gap:7px}.home .sp:not(.small){min-height:0}.dock i{display:inline-block;height:auto;font-size:18px;vertical-align:middle;margin-right:5px}.dock i img{width:22px;height:22px}.dock .btn{min-height:44px}.seg button{min-height:40px}.logo{font-size:44px;margin:0}#w{font-size:32px}#spk{width:58px;height:54px;min-height:0;border-radius:16px}#spk svg{width:28px;height:28px}#spk b{font-size:12px}#hud{gap:5px}.go{font-size:24px;padding:9px}.plays{grid-template-columns:1fr 1fr}.rand{padding:5px 6px 5px 10px}.rand b{font-size:12px}.voice{min-height:36px;padding:4px 14px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
 </style>
 </head>
@@ -91,7 +91,7 @@ textarea{width:100%;height:84px;border:2px solid #cfc9ea;border-radius:14px;padd
 <div id="hud" hidden>
   <div class="row"><button class="btn back" id="quit">やめる</button><div id="dots"></div><div id="time" class="disp">0.0</div></div>
   <div id="diff"></div>
-  <div id="card"><div id="w"></div><button class="btn" id="spk" aria-label="お手本を きく">🔊</button></div>
+  <div id="card"><div id="w"></div><button class="btn" id="spk" aria-label="お手本を きく"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.8 5.5a9.2 9.2 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><b>きく</b></button></div>
   <div class="sp" style="pointer-events:none"></div>
   <button class="btn" id="said" hidden>言えた！</button>
   <div id="mic" aria-live="polite"><span id="lv"></span><span id="mt"></span></div>
@@ -148,12 +148,12 @@ curry|カレー|🍛
 spaghetti|スパゲッティ|🍝
 salad|サラダ|🥗
 soup|スープ|🍲
-breakfast|朝ごはん|🌅
+breakfast|朝ごはん|
 lunch|昼ごはん|🍱
 dinner|夕ごはん|🍽️
 water|水|💧
 milk|牛にゅう|🥛
-tea|お茶・紅茶|🍵
+tea|お茶|🍵
 coffee|コーヒー|☕
 juice|ジュース|🧃
 cake|ケーキ|🍰
@@ -246,9 +246,9 @@ afternoon|午後|
 evening|夕方・ばん|🌆
 night|夜|🌙
 noon|正午（昼の12時）|🕛
-hour|1時間|
+hour|時間（60分）|
 minute|分（時間の分）|
-time|時間・時こく|⏰
+time|時こく・時間|⏰
 today|今日|
 tomorrow|明日|`],
 ['学校','🏫',`school|学校|🏫
@@ -264,9 +264,9 @@ textbook|教科書|📚
 dictionary|辞書|
 blackboard|黒板|
 homework|宿題|📝
-test|テスト|💯
-class|クラス・授業|
-question|質問|❓
+test|テスト|
+class|クラス・じゅぎょう|
+question|しつもん|❓
 English|英語|🔤
 math|算数・数学|➗
 science|理科|🔬
@@ -293,7 +293,7 @@ key|かぎ|🔑
 letter|手紙|✉️`],
 ['服・体','👕',`hat|（ふちのある）ぼうし|👒
 cap|（野球などの）ぼうし|🧢
-shirt|シャツ|👔
+shirt|シャツ|
 sweater|セーター|
 coat|コート|🧥
 skirt|スカート|
@@ -316,7 +316,7 @@ park|公園|🏞️
 library|図書館|📚
 hospital|病院|🏥
 zoo|動物園|🦒
-museum|博物館・美術館|🏛️
+museum|博物館・びじゅつ館|🏛️
 restaurant|レストラン|🍽️
 supermarket|スーパー|🛒
 bank|銀行|🏦
@@ -329,7 +329,7 @@ river|川|
 sea|海|🌊
 street|通り・道|
 city|市・都市|🏙️
-country|国|🗾
+country|国|
 airport|空港|🛫
 car|車|🚗
 bus|バス|🚌
@@ -346,21 +346,21 @@ baseball|野球|⚾
 tennis|テニス|🎾
 basketball|バスケットボール|🏀
 volleyball|バレーボール|🏐
-table tennis|卓球|🏓
+table tennis|たっ球|🏓
 piano|ピアノ|🎹
 guitar|ギター|🎸
 violin|バイオリン|🎻
 drum|たいこ|🥁
 song|歌|🎤
 game|ゲーム・試合|🎮
-movie|映画|🎬
+movie|えい画|🎬
 comic|まんが|
 party|パーティー|🎉
 present|プレゼント|🎁
 team|チーム|
 hobby|しゅみ|
 trip|旅行|🧳
-Japan|日本|🗾`],
+Japan|日本|🇯🇵`],
 ['天気・ようす','☀️',`sunny|晴れた|☀️
 cloudy|くもった|☁️
 rainy|雨の|🌧️
@@ -374,11 +374,11 @@ weather|天気|🌦️
 big|大きい|
 small|小さい|
 long|長い|
-short|短い・背が低い|
-tall|背が高い|
+short|短い・せが低い|
+tall|せが高い|
 new|新しい|✨
 old|古い・年をとった|
-young|若い|
+young|わかい|
 good|よい|👍
 bad|悪い|👎
 happy|うれしい・幸せな|😊
@@ -410,7 +410,7 @@ fly|飛ぶ|
 jump|ジャンプする|
 sing|歌う|🎤
 dance|おどる|💃
-play|遊ぶ・（スポーツを）する|
+play|遊ぶ・（スポーツを）する・（楽器を）ひく|
 eat|食べる|😋
 drink|飲む|🥤
 cook|料理する|🧑‍🍳
@@ -422,7 +422,7 @@ listen|（注意して）聞く|🎧
 look|（目を向けて）見る|👀
 watch TV|テレビを見る|📺
 open|開ける|
-close|閉める|
+close|しめる|
 sit|すわる|
 stand|立つ|🧍
 sleep|ねむる|😴
@@ -434,14 +434,14 @@ want|ほしい|
 have|持っている|
 know|知っている|
 live|住んでいる|
-help|手伝う・助ける|🆘
+help|手伝う・助ける|
 use|使う|
 buy|買う|🛍️
 meet|（人と）会う|
 teach|教える|
 start|始める・始まる|▶️
 stop|止まる・やめる|🛑`],
-['ことばの ぶひん','🧩',`what|何|
+['よく使う ことば','🧩',`what|何・何の|
 who|だれ|
 when|いつ|
 where|どこ|
@@ -455,15 +455,15 @@ from|～から|
 with|～といっしょに|
 after|～のあとに|
 before|～の前に|
-I|私は|
+I|わたしは|
 he|かれは|
 she|かの女は|
-we|私たちは|
+we|わたしたちは|
 they|かれらは|
-my|私の|
+my|わたしの|
 his|かれの|
-her|かの女の|
-our|私たちの|
+her|かの女の・かの女を|
+our|わたしたちの|
 their|かれらの|
 always|いつも|
 usually|ふだん・たいてい|
@@ -477,7 +477,7 @@ sky|空|
 rain|雨|🌧️
 snow|雪|❄️
 lake|みずうみ|
-garden|庭|🏡
+garden|庭|
 animal|動物|🐾
 hamster|ハムスター|🐹
 chicken|にわとり・とり肉|🐔`],
@@ -493,7 +493,7 @@ jam|ジャム|
 candy|キャンディー・あめ|🍬
 donut|ドーナツ|🍩
 noodle|めん|🍜
-omelet|オムレツ|🍳
+omelet|オムレツ|
 sausage|ソーセージ|
 pancake|パンケーキ|🥞
 popcorn|ポップコーン|🍿
@@ -501,13 +501,13 @@ yogurt|ヨーグルト|
 dessert|デザート|🍮
 ham|ハム|
 honey|はちみつ|🍯`],
-['仕事','🧑‍🚒',`nurse|かんご師|
+['仕事','🧑‍🚒',`nurse|かんごし|
 pilot|パイロット|🧑‍✈️
 dancer|ダンサー|💃
 farmer|農家の人|🧑‍🌾
 driver|運転手|
 actor|はいゆう|
-artist|芸術家・画家|🧑‍🎨
+artist|げいじゅつ家・画家|🧑‍🎨
 writer|作家|
 player|選手|
 police officer|けいさつ官|👮`],
@@ -554,16 +554,16 @@ season|季節|`],
 ['学校 プラス','✏️',`pen|ペン|🖊️
 paper|紙|📄
 page|ページ|
-art|美術・図工|🎨
+art|びじゅつ・図工|🎨
 club|クラブ・部活|
 word|単語・言葉|
 story|物語|
-lesson|レッスン・授業|
+lesson|レッスン・じゅぎょう|
 Japanese|日本語・日本人|
 map|地図|🗺️`],
 ['家の中 プラス','🛋️',`bedroom|しんしつ|🛏️
-living room|リビング・居間|🛋️
-dining room|食堂・ダイニング|
+living room|リビング|🛋️
+dining room|ダイニング（家の 食事をする部屋）|
 wall|かべ|
 floor|ゆか・階|
 lamp|ランプ・電気スタンド|
@@ -590,7 +590,7 @@ gloves|手ぶくろ|🧤
 tie|ネクタイ|👔
 ring|ゆびわ|💍
 watch|うで時計|⌚
-wallet|さいふ|👛`],
+wallet|さいふ|`],
 ['体 プラス','💪',`body|体|
 arm|うで|💪
 finger|（手の）ゆび|☝️
@@ -604,7 +604,7 @@ heart|心ぞう・心|❤️`],
 ['町 プラス','🌉',`hotel|ホテル|🏨
 store|お店|🏬
 bookstore|本屋|
-theater|げき場・映画館|🎭
+theater|げき場・えい画館|🎭
 stadium|スタジアム|🏟️
 gym|体育館・ジム|
 town|町|
@@ -613,7 +613,7 @@ bus stop|バスてい|🚏
 road|道路|🛣️
 place|場所|📍
 world|世界|🌍
-cafeteria|学食・カフェテリア|
+cafeteria|（学校などの）食どう|
 building|建物|🏢
 farm|農場|🚜
 church|教会|⛪
@@ -625,7 +625,7 @@ ship|船|🚢`],
 badminton|バドミントン|🏸
 rugby|ラグビー|🏉
 golf|ゴルフ|⛳
-sport|スポーツ|🏅
+sport|スポーツ|
 swimming|水泳・泳ぐこと|🏊
 skating|スケート|⛸️
 skiing|スキー|⛷️
@@ -645,7 +645,7 @@ robot|ロボット|🤖`],
 Canada|カナダ|🇨🇦
 Australia|オーストラリア|🇦🇺
 China|中国|🇨🇳
-Korea|韓国|🇰🇷
+Korea|かん国|🇰🇷
 India|インド|🇮🇳
 France|フランス|🇫🇷
 Italy|イタリア|🇮🇹
@@ -662,17 +662,17 @@ free|ひまな・自由な|
 ready|じゅんびができた|
 famous|有名な|
 popular|人気のある|
-interesting|おもしろい（興味深い）|
+interesting|おもしろい（きょうみ深い）|
 delicious|とてもおいしい|😋
 different|ちがった|
 same|同じ|
 next|次の|⏭️
 last|この前の・最後の|
-sure|もちろん・確かな|
+sure|もちろん・たしかな|
 angry|おこった|😠
 strong|強い|💪`],
 ['動き プラス','🤸',`get|手に入れる|
-take|取る・持っていく|
+take|取る・（写真を）とる|
 put|置く|
 give|あげる|🎁
 see|見える・見る|
@@ -690,11 +690,11 @@ ski|スキーをする|⛷️
 paint|（絵の具で）かく|🖌️
 draw|（線で絵を）かく|✏️
 carry|運ぶ|
-call|電話する・呼ぶ|📞
+call|電話する・よぶ|📞
 show|見せる|
-visit|訪問する|
+visit|（人や場所を）おとずれる|
 leave|出発する・去る|
-stay|たい在する・とどまる|
+stay|（ホテルなどに）とまる・とどまる|
 practice|練習する|
 enjoy|楽しむ|
 need|必要とする|
@@ -711,16 +711,16 @@ sit down|すわる（動作）|
 stand up|立ち上がる|
 go to bed|ねる（ベッドに行く）|
 take a bath|おふろに入る|🛀`],
-['代名詞','👉',`you|あなたは・あなたを|
+['人や物を さす ことば','👉',`you|あなたは・あなたを|
 it|それ|
-this|これ|
+this|これ・この|
 that|あれ・あの|
 these|これら|
 those|あれら・それら|
-me|私を・私に|
+me|わたしを・わたしに|
 him|かれを・かれに|
 them|かれらを・それらを|
-us|私たちを・私たちに|`],
+us|わたしたちを・わたしたちに|`],
 ['つなぐ ことば','🔗',`at|（時こく・場所）～に、～で|
 near|～の近くに|
 about|～について・約|
@@ -761,6 +761,8 @@ const rnd=n=>Math.floor(Math.random()*n), pick=a=>a[rnd(a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const MIN=6e4, DAY=864e5;
 const lessMotion=matchMedia('(prefers-reduced-motion:reduce)').matches;let calm=lessMotion;
+
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.8 5.5a9.2 9.2 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 
 /* ---------- 単語・ステージ ---------- */
 const WORDS=[], STAGES=[];
@@ -826,7 +828,7 @@ function learn(en,ok,deep){
   }else{S.ng++;r.weak=2;r.b=Math.max(0,Math.min(2,r.b-2));r.due=now;r.m=0}
 }
 const level=en=>{const r=S.w[en];return !r?0:r.m?3:r.b>=2?2:1};
-const LV=['まだ','であった','もうすこし','マスター'];
+const LV=['まだ','れんしゅう中','だいたい OK','マスター'];
 const weakWords=()=>WORDS.filter(w=>S.w[w.en]&&S.w[w.en].weak>0);
 const dueWords=()=>WORDS.filter(w=>{const r=S.w[w.en];return r&&!r.weak&&Date.now()>=r.due}).sort((a,b)=>S.w[a.en].due-S.w[b.en].due);
 
@@ -968,7 +970,7 @@ const coin=()=>`<span class="coin" id="coin">${GC}${S.coins}</span>`;
 const head=t=>`<header class="top"><button class="btn back" data-a="home">もどる</button><h1 class="disp">${t}</h1>${coin()}</header>`;
 const stars=(n,x='')=>`<span class="stars ${x}" aria-label="星${n}つ">${'★'.repeat(n)}<i>${'★'.repeat(3-n)}</i></span>`;
 const bar=(v,m)=>`<div class="bar"><i style="width:${Math.min(100,v/m*100)}%"></i></div>`;
-const MIS=[['英語で 20こ 言う','ok',20],['コースを 2つ','stage',2],['5れんぞく 一発で','cmb',5]];
+const MIS=[['英語を 20こ 言う','ok',20],['2回 ゴールする','stage',2],['1回で 言えた！を 5れんぞく','cmb',5]];
 const MODES=[['both','英語＋日本語'],['en','英語だけ'],['ja','日本語だけ']];
 const modes=()=>`<div class="seg">${MODES.map(([k,n])=>`<button class="${S.mode===k?'on':''}" data-a="mode" data-k="${k}" aria-pressed="${S.mode===k}">${n}</button>`).join('')}</div>`;
 const doneIn=a=>AREAS[a].filter(i=>S.stars[i]).length;
@@ -992,7 +994,7 @@ function home(){
    <button class="btn" data-a="map"><i>🗺️</i>コース</button>
    <button class="btn" data-a="play" data-k="w" ${rv?'':'disabled'}><i>🎯</i>おさらい${rv?`<em>${Math.min(rv,99)}</em>`:''}</button>
    <button class="btn" data-a="balls"><i>${pic(S.ball)}</i>ボール${pull?`<em>${pull}</em>`:''}</button>
-   <button class="btn" data-a="words"><i>📖</i>たんご</button>
+   <button class="btn" data-a="words"><i>📖</i>単語ちょう</button>
   </nav>`,'home');
 }
 function mission(){
@@ -1003,13 +1005,13 @@ function mission(){
 function map(){
   page='map';
   screen(head(`コース ${cleared()}/${STAGES.length}`)+modes()+AREAS.map((ids,a)=>{const op=areaOpen(a);
-    return `<section class="area"><h2 class="disp">エリア${a+1}${op?'':' 🔒'}</h2>${op?ids.map(i=>`<button class="btn st" data-a="play" data-k="${i}"><span class="ic">${STAGES[i].icon}</span><span class="sp">${STAGES[i].name}${best(i)?`<br><span class="small">ベスト ${best(i)}</span>`:''}</span>${stars(S.stars[i]||0)}</button>`).join('')+(S.area[a]?'':'<p class="small">ぜんぶ クリアすると +150コイン</p>'):'<p class="small">前のエリアを 3つ クリアすると ひらくよ</p>'}</section>`}).join(''));
+    return `<section class="area"><h2 class="disp">エリア${a+1}${op?'':' 🔒'}</h2>${op?ids.map(i=>`<button class="btn st" data-a="play" data-k="${i}"><span class="ic">${STAGES[i].icon}</span><span class="sp">${STAGES[i].name}${best(i)?`<br><span class="small">いちばん速い タイム ${best(i)}</span>`:''}</span>${stars(S.stars[i]||0)}</button>`).join('')+(S.area[a]?'':'<p class="small">ぜんぶ クリアすると +150コイン</p>'):'<p class="small">前のエリアを 3つ クリアすると ひらくよ</p>'}</section>`}).join(''));
 }
 function balls(){
   page='balls';const g=S.coins>=100;
   screen(head(`ボール ${owned()}/${BALLS.length}`)+`<button class="btn go disp" data-a="pull" ${g?'':'disabled'}>ガチャを まわす！<small>${g?'1かい 100コイン':`あと ${100-S.coins}コイン。コースで ためよう`}</small></button>
   <div class="dex">${BALLS.map(b=>{const n=S.balls[b.id];return `<button class="btn mc ${n?'':'no'} ${S.ball===b.id?'sel':''}" data-a="ball" data-k="${b.id}" ${n?'':'disabled'} aria-pressed="${S.ball===b.id}">${pic(b.id)}<span class="rar r${b.r}">${b.r}</span><br>${n?b.name:'？？？'}</button>`}).join('')}</div>
-  <p class="card small">タップした ボールで 走れるよ。レアな ボールは コインが ふえる（いま +${bonus()}%）。<br>出やすさ：${RATE.map(([r,p])=>`${r} ${p}%`).join('・')}。あと ${10-S.pity}かいで SRより上が かならず 出る。もっている ボールが 出たら 30コイン もどるよ。<br>コインは あそんで もらえるだけ。お金は つかえないよ。</p>`);
+  <p class="card small">タップした ボールで 走れるよ。めずらしい ボールだと もらえる コインが ふえるよ（いま +${bonus()}%）。<br>SSRが いちばん めずらしい。出やすさは ${RATE.map(([r,p])=>`${r} ${p}%`).join('・')}。あと ${10-S.pity}回 まわすと、SRか SSRが かならず 出るよ。同じ ボールが 出たら 30コイン もどるよ。<br>コインは あそんで もらえるだけ。お金は つかえないよ。</p>`);
 }
 let pulling=false;
 function pull(){
@@ -1035,14 +1037,14 @@ function move(){overlay(`<b class="big disp">記録を うつす</b><p class="sm
 
 function words(){
   page='words';
-  screen(head('たんごちょう')+`<p class="card small">スピーカーを おすと 音が きけるよ。「日本語だけ」で 日を あけて 言えたら「マスター」！</p>`+
+  screen(head('単語ちょう')+`<p class="card small">青い ボタンを おすと 音が きけるよ。何日か れんしゅうして、「日本語だけ」で 言えたら「マスター」！</p>`+
   CATS.map(([n,ic],c)=>{const ws=WORDS.filter(w=>w.c===c);return `<details class="card"><summary><span class="sp">${ic} ${n}</span><span class="small">マスター ${ws.filter(w=>level(w.en)===3).length}/${ws.length}</span></summary>${ws.map(w=>{const wk=S.w[w.en]&&S.w[w.en].weak,l=level(w.en);
-   return `<div class="wl"><button class="spk" data-a="say" data-t="${w.en}" aria-label="${w.en}を きく">🔊</button><span><span class="en">${w.en}</span><br><span class="small">${w.ja}</span></span><span class="lv ${wk?'lvw':'lv'+l}">${wk?'ニガテ':LV[l]}</span></div>`}).join('')}</details>`}).join(''));
+   return `<div class="wl"><button class="spk" data-a="say" data-t="${w.en}" aria-label="${w.en}を きく">${SPK}</button><span><span class="en">${w.en}</span><br><span class="small">${w.ja}</span></span><span class="lv ${wk?'lvw':'lv'+l}">${wk?'にがて':LV[l]}</span></div>`}).join('')}</details>`}).join(''));
 }
 function parent(){
   page='parent';const wk=weakWords(),tot=S.ok+S.ng,n=k=>WORDS.filter(w=>level(w.en)===k).length;
   screen(head('おうちの人へ')+`<section class="card small"><b style="font-size:17px">学習のようす</b><br>
-   マスター ${n(3)}語 / もうすこし ${n(2)}語 / 出会った ${n(1)}語 / まだ ${n(0)}語（全${WORDS.length}語）<br>3回以内に通じた割合 ${tot?Math.round(S.ok/tot*100)+'%':'まだ記録なし'}・今日言えた単語 ${today().ok}回・遊んだ日 ${S.days}日<br>
+   マスター ${n(3)}語 / だいたいOK ${n(2)}語 / れんしゅう中 ${n(1)}語 / まだ ${n(0)}語（全${WORDS.length}語）<br>3回以内に通じた割合 ${tot?Math.round(S.ok/tot*100)+'%':'まだ記録なし'}・今日言えた単語 ${today().ok}回・遊んだ日 ${S.days}日<br>
    いまの苦手：${wk.length?wk.slice(0,20).map(w=>`${w.en}（${w.ja}）`).join('、'):'なし'}</section>
   <section class="card small"><b style="font-size:17px">しくみ</b><br>判定は「その単語に聞こえたか」までで、発音の採点ではありません。少しのずれは正解にしますが、ballとbowlのように別の単語に聞こえたときは「おしい！」と出て、言い直しになります。2回通じないとお手本が流れ、3回通じなかった単語は、コースの後半と「おさらい」でもう一度出ます。<br>
    言えた単語は10分後、1日後、3日後、7日後と、間をのばしながら「おさらい」に回ります。「マスター」になるのは、日本語だけのモードで、日をまたいで、お手本を聞かずに英語を言えたときです。<br>
@@ -1167,14 +1169,15 @@ function idle(){
 }
 function stop(){if(!G)return;stopRec();G=null;if(synth)synth.cancel();$('#c').hidden=$('#hud').hidden=true}
 function count(){const me=G;me.st='count';me.cd=3;(function f(){if(G!==me)return;if(!me.cd){me.st='run';me.shown=performance.now();me.v=BASE;sfx.fever();status();return}tone(me.cd===1?880:660,0,.12);setTimeout(()=>{me.cd--;f()},600)})()}
+function fit(){const b=$('#w'),e=b.querySelector('.en');if(!e||e.textContent.includes(' '))return;e.style.display='inline-block';e.style.whiteSpace='nowrap';let z=parseFloat(getComputedStyle(e).fontSize);while(e.offsetWidth>b.clientWidth&&z>18)e.style.fontSize=--z+'px'}
 function show(){
   const w=cur(),m=G.miss>=3?'both':G.mode,e=w.em?w.em+' ':'';$('#card').className='';G.shown=performance.now();$('#spk').classList.remove('look');
-  $('#w').innerHTML=m==='both'?`<span class="en">${w.en}</span><small>${e}${w.ja}</small>`:m==='en'?`<span class="en">${w.en}</span>`:`<span class="jw">${e}${w.ja}</span>`;
+  $('#w').innerHTML=m==='both'?`<span class="en">${w.en}</span><small>${e}${w.ja}</small>`:m==='en'?`<span class="en">${w.en}</span>`:`<span class="jw">${e}${w.ja}</span>`;fit();
 }
 function status(){
   if(!G)return;const mic=S.mic&&SR;$('#lv').className=G.live&&!G.mute?'on':'';$('#said').hidden=!(G.st==='run'&&cur()&&(!mic?G.ready:G.miss>=3||G.stop>8)&&!G.mute);
-  $('#mt').textContent=G.st==='wait'?'マイクを「許可」してね':G.hid?'ストップ中':G.mute?'お手本を きいてね（タイムは 止まってるよ）':!mic?(G.ready?'言えたら ボタンを おそう':'声に出して 言ってみよう！'):
-    G.miss>=3?'お手本の まねを して 言えば 通れるよ！':G.heard?`${G.close?'おしい！ ':''}きこえた：${G.heard}${G.miss?`（あと${3-G.miss}回）`:''}`:G.miss?`もう一度！（あと${3-G.miss}回）`:G.stop>3?'わからないときは 🔊を おしてね':'英語で 言ってみよう！';
+  $('#mt').textContent=G.st==='wait'?'マイクを「許可」してね':G.hid?'ストップ中':G.mute?'よく きいてね（タイムは 止まってるよ）':!mic?(G.ready?'言えたら ボタンを おそう':'声に出して 言ってみよう！'):
+    G.miss>=3?'まねして 言えば 通れるよ！':G.heard?`${G.close?'おしい！ ':''}「${G.heard}」に きこえたよ${G.miss?`（あと${3-G.miss}回）`:''}`:G.miss?`もう一度！（あと${3-G.miss}回）`:G.stop>3?'わからないときは「きく」を おしてね':'英語で 言ってみよう！';
 }
 function wrong(){
   if(G.miss>=3)return;const w=cur();G.miss++;w.miss++;G.streak=0;const c=$('#card');c.className='';void c.offsetWidth;c.className='no';tone(240,0,.2,'triangle',.12,150);
@@ -1196,7 +1199,7 @@ function pass(btn){
   if(o!=null&&G.ws.length===G.n0){const d=G.t-o;df.textContent=(d<=0?'−':'＋')+Math.abs(d).toFixed(1);df.className='disp '+(d<=0?'fast':'slow')}
   $('#dots').children[G.i].style.background=w.c;tone(900,0,.1,'sine',.12,1500);
   const me=G,i=G.i;G.pt=G.t;G.i++;G.miss=0;G.stop=0;G.heard='';G.close=G.ready=false;G.shown=Infinity;$('#spk').classList.remove('look');
-  $('#card').className='ok';$('#w').innerHTML=`<span class="en">${w.en}</span><small>${w.em?w.em+' ':''}${w.ja}</small>`;
+  $('#card').className='ok';$('#w').innerHTML=`<span class="en">${w.en}</span><small>${w.em?w.em+' ':''}${w.ja}</small>`;fit();
   setTimeout(()=>{if(G===me&&me.i===i+1&&cur()){show();status()}},w.twin?1300:700);status();
 }
 const POP=['ナイス！','いいね！','すごい！','さいこう！','とまらない！','レインボー！！','むてき！！','かみがかり！！','でんせつ！！！'];
@@ -1220,14 +1223,14 @@ function goal(){
   const ex=20+s*10+(nb&&r.old?20:0)+bn;S.coins+=ex;save();sfx.win();
   for(let k=0;k<7;k++)setTimeout(()=>{if(G!==r)return;const x=innerWidth*(.1+Math.random()*.8),y=innerHeight*(.12+Math.random()*.35);tone(300+k*80,0,.25,'sawtooth',.05,90);for(let i=0;i<(calm?5:48);i++){const a=i/48*6.28,p=5+Math.random()*12;sh.push({x,y,vx:Math.cos(a)*p,vy:Math.sin(a)*p-3,r:7+Math.random()*13,a,va:.2,l:1.3,c:COL[(i+k)%6]})}},k*170);
   setTimeout(()=>{if(G!==r)return;$('#hud').hidden=true;const nx=nextUp(),ms=[...new Map(r.ws.filter(w=>w.fail).map(w=>[w.en,w])).values()];
-    overlay(`<div class="res disp">ゴール！</div><div class="row" style="justify-content:center">${r.mic?`<span class="rank disp">${rk}</span>`:''}<div><b class="disp" style="font-size:34px">${T.toFixed(1)}</b>びょう<br>${!r.mic?'<span class="small">声で 遊ぶと ランクが つくよ</span>':timed?nb?'<span class="rar rSR">じこベスト！</span>':`<span class="small">ベスト ${r.old.t.toFixed(1)}</span>`:''}</div></div>
-    ${stars(s,'xl')}<p>一発で 通れた ${r.first} / ${r.n0}・さいこう ${r.max}れんぞく</p>
+    overlay(`<div class="res disp">ゴール！</div><div class="row" style="justify-content:center">${r.mic?`<span class="rank disp">${rk}</span>`:''}<div><b class="disp" style="font-size:34px">${T.toFixed(1)}</b>びょう<br>${!r.mic?'<span class="small">声で 遊ぶと S・A・B・Cが つくよ</span>':timed?nb?'<span class="rar rSR">新記ろく！</span>':`<span class="small">いちばん速い タイム ${r.old.t.toFixed(1)}びょう</span>`:''}</div></div>
+    ${stars(s,'xl')}<p>1回で 言えた：${r.n0}こ中 ${r.first}こ<br>れんぞく：さいこう ${r.max}こ</p>
     ${bn?'<p><b>エリア ぜんぶクリア！ ボーナス 150コイン</b></p>':''}${area?`<p><b>エリア${area}が ひらいた！</b></p>`:''}
-    ${ms.length?`<div class="small" style="text-align:left"><b>もういちど きいておこう</b>${ms.map(w=>`<div class="wl"><button class="spk" data-a="say" data-t="${w.en}" aria-label="${w.en}を きく">🔊</button><span class="en">${w.en}</span><span>${w.ja}</span></div>`).join('')}</div>`:''}
+    ${ms.length?`<div class="small" style="text-align:left"><b>むずかしかった 単語。もう一度 きいてみよう</b>${ms.map(w=>`<div class="wl"><button class="spk" data-a="say" data-t="${w.en}" aria-label="${w.en}を きく">${SPK}</button><span class="en">${w.en}</span><span>${w.ja}</span></div>`).join('')}</div>`:''}
     <p style="font-size:22px">${GC}+${r.gain+ex}</p>
     ${course&&nx!=null?`<button class="btn red disp" style="font-size:20px" data-a="play" data-k="${nx}">つぎへ：${STAGES[nx].name}</button>`:''}
-    <button class="btn ${course&&nx!=null?'':'red'}" data-a="play" data-k="${r.k}">${course?'もういちど（タイムを ちぢめる）':rl||r.k==='r'?`🎲 つぎの 10こ！${rl?` ${'★'.repeat(rl)}`:''}`:'もういちど'}</button>
-    ${rl&&rl<3?`<button class="btn" data-a="play" data-k="r${rl+1}">${'★'.repeat(rl+1)} に ちょうせん</button>`:''}
+    <button class="btn ${course&&nx!=null?'':'red'}" data-a="play" data-k="${r.k}">${course?'もういちど（もっと 速く！）':rl||r.k==='r'?`🎲 つぎの 10こ！${rl?` ${'★'.repeat(rl)}`:''}`:'もういちど'}</button>
+    ${rl&&rl<3?`<button class="btn" data-a="play" data-k="r${rl+1}">${'★'.repeat(rl+1)} に すすむ</button>`:''}
     ${S.coins>=100?'<button class="btn pur" data-a="balls">ガチャを まわす</button>':''}<button class="btn" data-a="home">ホームへ</button>
     <details class="small" style="text-align:left"><summary>聞き取りの記録（おうちの人用）</summary>${r.ws.map(w=>`<div><b>${w.en}</b>：${w.log.map(x=>x.replace(/[<>&]/g,'')).join('、')}</div>`).join('')}</details>`)},1700);
 }
