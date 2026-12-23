@@ -43,6 +43,9 @@ button:focus-visible{outline:4px solid var(--yel);outline-offset:3px}
 .dock i{display:block;font-style:normal;font-size:27px;line-height:1.25;height:36px}.dock i img{width:34px;height:34px}
 .dock em{position:absolute;top:-7px;right:-3px;background:var(--red);color:#fff;font-style:normal;font-size:13px;border-radius:99px;padding:2px 8px}
 .mis{display:grid;grid-template-columns:1fr 90px 48px;gap:10px;align-items:center;font-size:15px;text-align:left}.mis em{font-style:normal;text-align:right;font-size:14px}
+.plays{display:grid;gap:11px}.rand{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:7px;align-items:center;background:#0f0a33;color:#fff;border-radius:22px;padding:7px 7px 7px 12px}.rand b{font-size:14px;white-space:nowrap}
+.rand .btn{color:#a86400;padding:5px 2px;min-height:48px;line-height:1.2;font-size:15px;border-radius:15px;box-shadow:none}.rand small{display:block;color:var(--ink);font-size:11px}.rand .on{background:#fff1b0}
+.voice{align-self:center}
 /* list */
 .area{display:flex;flex-direction:column;gap:9px}.area h2{font-size:18px;color:#fff;margin-top:6px}.area>.small{color:#fff}
 .st{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:9px 14px}.st .ic{font-size:28px;width:38px;text-align:center}
@@ -74,10 +77,11 @@ textarea{width:100%;height:84px;border:2px solid #cfc9ea;border-radius:14px;padd
 @keyframes no{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}@keyframes pop{0%{transform:scale(1.25)}}
 #w{font-size:clamp(32px,10vw,58px);line-height:1.1;min-width:0;overflow-wrap:anywhere}#w small{display:block;font-size:.46em;line-height:1.35}#w .jw{font-size:.72em;line-height:1.3;display:block}
 #spk{font-size:28px;min-width:62px;height:62px;border-radius:50%;padding:0;background:#c9f0ff;flex:none}
+#spk.look{animation:look .9s ease-in-out infinite;background:var(--yel)}@keyframes look{50%{transform:scale(1.18)}}
 #mic{align-self:center;background:#0f0a33e0;color:#fff;border-radius:18px;padding:10px 18px;text-align:center;font-size:17px;line-height:1.5;max-width:100%}
 #lv{display:inline-block;width:14px;height:14px;border-radius:50%;background:#777;margin-right:8px;vertical-align:-1px}#lv.on{background:#4dff9d;box-shadow:0 0 0 5px #4dff9d44}
 #said{align-self:center;background:var(--yel);font-size:22px;padding:12px 30px}
-@media (max-height:560px){#app.home{min-height:330px;gap:7px}.home .sp:not(.small){min-height:0}.dock i{display:inline-block;height:auto;font-size:18px;vertical-align:middle;margin-right:5px}.dock i img{width:22px;height:22px}.dock .btn{min-height:44px}.seg button{min-height:40px}.logo{font-size:44px;margin:0}#w{font-size:32px}#spk{min-width:50px;height:50px}#hud{gap:5px}.go{font-size:24px;padding:9px}}
+@media (max-height:560px){#app.home{min-height:330px;gap:7px}.home .sp:not(.small){min-height:0}.dock i{display:inline-block;height:auto;font-size:18px;vertical-align:middle;margin-right:5px}.dock i img{width:22px;height:22px}.dock .btn{min-height:44px}.seg button{min-height:40px}.logo{font-size:44px;margin:0}#w{font-size:32px}#spk{min-width:50px;height:50px}#hud{gap:5px}.go{font-size:24px;padding:9px}.plays{grid-template-columns:1fr 1fr}.rand{padding:5px 6px 5px 10px}.rand b{font-size:12px}.voice{min-height:36px;padding:4px 14px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
 </style>
 </head>
@@ -386,7 +390,7 @@ busy|いそがしい|
 sleepy|ねむい|😪
 sick|病気の|🤒
 fast|速い・速く|💨
-slow|おそい|🐌
+slow|（スピードが）おそい|🐌
 easy|かんたんな|
 difficult|むずかしい|
 beautiful|美しい|
@@ -433,7 +437,7 @@ live|住んでいる|
 help|手伝う・助ける|🆘
 use|使う|
 buy|買う|🛍️
-meet|会う|
+meet|（人と）会う|
 teach|教える|
 start|始める・始まる|▶️
 stop|止まる・やめる|🛑`],
@@ -543,7 +547,7 @@ yesterday|昨日|
 later|あとで|
 soon|すぐに・まもなく|
 early|（時間が）早く|
-late|おそい・ちこくした|
+late|（時間が）おそい・ちこくした|
 again|もう一度|🔁
 date|日付|📆
 season|季節|`],
@@ -622,7 +626,7 @@ badminton|バドミントン|🏸
 rugby|ラグビー|🏉
 golf|ゴルフ|⛳
 sport|スポーツ|🏅
-swimming|水泳|🏊
+swimming|水泳・泳ぐこと|🏊
 skating|スケート|⛸️
 skiing|スキー|⛷️
 fishing|つり|🎣
@@ -647,11 +651,11 @@ France|フランス|🇫🇷
 Italy|イタリア|🇮🇹
 Germany|ドイツ|🇩🇪
 Spain|スペイン|🇪🇸`],
-['ようす プラス','💫',`nice|すてきな・親切な|
+['ようす プラス','💫',`nice|すてきな|
 great|すばらしい|
 fine|元気な・すばらしい|
 pretty|きれいな・かわいい|
-high|高い|
+high|（山などが）高い|
 large|大きい・広い|
 little|小さい・少しの|
 free|ひまな・自由な|
@@ -671,7 +675,7 @@ strong|強い|💪`],
 take|取る・持っていく|
 put|置く|
 give|あげる|🎁
-see|見える・会う|
+see|見える・見る|
 talk|話す・おしゃべりする|💬
 tell|（人に）伝える|
 say|言う|
@@ -702,7 +706,7 @@ turn|曲がる・回す|↩️
 hear|聞こえる|
 brush|（ブラシで）みがく|🪥
 wake up|目を覚ます|
-get up|起きる|
+get up|（ふとんから）起き上がる|
 sit down|すわる（動作）|
 stand up|立ち上がる|
 go to bed|ねる（ベッドに行く）|
@@ -710,7 +714,7 @@ take a bath|おふろに入る|🛀`],
 ['代名詞','👉',`you|あなたは・あなたを|
 it|それ|
 this|これ|
-that|あれ・それ|
+that|あれ・あの|
 these|これら|
 those|あれら・それら|
 me|私を・私に|
@@ -744,7 +748,7 @@ goodbye|さようなら|
 please|どうぞ・お願いします|
 thank you|ありがとう|
 sorry|ごめんなさい|
-excuse me|すみません|
+excuse me|すみません（話しかけるとき）|
 good morning|おはようございます|🌅
 good night|おやすみなさい|🌙`]
 ];
@@ -756,7 +760,7 @@ const $=q=>document.querySelector(q), app=$('#app'), ovs=$('#ovs');
 const rnd=n=>Math.floor(Math.random()*n), pick=a=>a[rnd(a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const MIN=6e4, DAY=864e5;
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const lessMotion=matchMedia('(prefers-reduced-motion:reduce)').matches;let calm=lessMotion;
 
 /* ---------- 単語・ステージ ---------- */
 const WORDS=[], STAGES=[];
@@ -767,15 +771,36 @@ CATS.forEach(([name,icon,txt],c)=>{
   for(let i=0;i<n;i++) STAGES.push({name:n>1?`${name} ${i+1}`:name,icon,words:ws.slice(i*10,i*10+10)});
 });
 const BY=Object.fromEntries(WORDS.map(w=>[w.en,w]));
+// ランダム用の難しさ。★1 身近な もの、★2 くらしと 動き、★3 ことばの つなぎ・長い単語
+const LVC=[1,1,1,1,1,1,2,2,1,1,1,2,1,2,2,3,1,2,2,2,2,3,3,2,2,1,2,2,2,2,3,3,3,3,1];
+WORDS.forEach(w=>{w.lv=Math.min(3,LVC[w.c]+(w.en.replace(/ /g,'').length>=9?1:0))});
 const NAREA=Math.floor(STAGES.length/4), AREAS=[];
 for(let a=0;a<NAREA;a++) AREAS.push(STAGES.map((_,i)=>i).slice(a*4,a===NAREA-1?undefined:a*4+4));
 const cleared=()=>STAGES.filter((_,i)=>S.stars[i]).length;
 
 /* ---------- セーブ ---------- */
 const KEY='koekoro-v1';
-const fresh=()=>({coins:100,w:{},stars:{},best:0,balls:{0:1},ball:0,area:{},ack:false,last:'',streak:0,days:0,daily:null,sound:true,mic:true,mode:'both',bt:{},pity:0,ok:0,ng:0});
+const fresh=()=>({coins:100,w:{},stars:{},best:0,balls:{0:1},ball:0,area:{},ack:false,last:'',streak:0,days:0,daily:null,sound:true,mic:true,calm:false,lv:1,mode:'both',bt:{},pity:0,ok:0,ng:0});
 let S=fresh();
-try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('tangomon-v1')||'{}'))}catch(e){}
+// 読み込んだ記録は、知っている項目だけを 型と範囲を確かめて写す（こわれたコードで 動かなくならないように）
+function clean(o){
+  if(!o||typeof o!=='object'||Array.isArray(o))throw 0;
+  const f=fresh(),ob=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{},n=(x,d=0,mx=1e9)=>typeof x==='number'&&isFinite(x)?Math.max(0,Math.min(mx,Math.floor(x))):d,day=x=>typeof x==='string'&&/^\d{4}-\d{1,2}-\d{1,2}$/.test(x)?x:'';
+  for(const k of ['coins','best','streak','days','ok','ng'])f[k]=n(o[k],f[k]);
+  f.pity=n(o.pity,0,10);f.lv=Math.max(1,n(o.lv,1,3));f.last=day(o.last);
+  for(const k of ['ack','sound','mic','calm'])if(typeof o[k]==='boolean')f[k]=o[k];
+  if(['both','en','ja'].includes(o.mode))f.mode=o.mode;
+  for(const [k,v] of Object.entries(ob(o.w)))if(Object.hasOwn(BY,k)&&v&&isFinite(v.due)&&isFinite(v.b)){const b=n(v.b,0,7);f.w[k]={b,due:n(v.due,0,Date.now()+90*DAY),weak:n(v.weak,0,2),m:v.m===undefined?+(b>=3):n(v.m,0,1)}}
+  for(const [k,v] of Object.entries(ob(o.stars)))if(/^\d+$/.test(k)&&STAGES[k]&&n(v)>0)f.stars[k]=n(v,1,3);
+  for(const [k,v] of Object.entries(ob(o.area)))if(/^\d+$/.test(k)&&AREAS[k]&&v)f.area[k]=1;
+  for(const [k,v] of Object.entries(ob(o.balls)))if(/^\d+$/.test(k)&&+k<36&&n(v)>0)f.balls[k]=n(v);
+  f.ball=n(o.ball,0,35);if(!f.balls[f.ball])f.ball=0;
+  for(const [k,v] of Object.entries(ob(o.bt)))if(/^(\d+|r[123])-(both|en|ja)$/.test(k)&&v&&typeof v.t==='number'&&isFinite(v.t)&&v.t>0)f.bt[k]={t:v.t,sp:(Array.isArray(v.sp)?v.sp:[]).filter(x=>typeof x==='number'&&isFinite(x)).slice(0,10)};
+  const d=ob(o.daily);if(day(d.d))f.daily={d:d.d,ok:n(d.ok),stage:n(d.stage),cmb:n(d.cmb),got:d.got===true};
+  return f;
+}
+try{S=clean(JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('tangomon-v1')||'{}'))}catch(e){}
+const setCalm=()=>{calm=lessMotion||S.calm};setCalm();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const dstr=t=>{const d=new Date(t);return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
 function today(){
@@ -791,18 +816,19 @@ function playedToday(){
 }
 
 /* ---------- 記おく（間をあけて ふく習） ---------- */
-const GAP=[0,10*MIN,DAY,3*DAY,7*DAY,14*DAY];
-// cap：お手本の文字を見て言うモードでは「もうすこし」まで。日本語だけで言えると その先へ
-function learn(en,ok,cap=5){
-  const now=Date.now(), r=S.w[en]||(S.w[en]={b:0,due:0,weak:0});
+const GAP=[0,10*MIN,DAY,3*DAY,7*DAY,14*DAY,30*DAY,60*DAY];
+// どのモードでも 言えるたびに 次の復習は遠くなる。m（マスター）は「日本語だけ」で 何も見聞きせずに言えたときだけ
+function learn(en,ok,deep){
+  const now=Date.now(), r=S.w[en]||(S.w[en]={b:0,due:0,weak:0,m:0});
   if(ok){S.ok++;today().ok++;r.weak=Math.max(0,r.weak-1);
-    if(now>=r.due){r.b=r.b<cap?r.b+1:r.b;r.due=now+GAP[r.b]}
-  }else{S.ng++;r.weak=2;r.b=Math.max(0,r.b-2);r.due=now}
+    if(now>=r.due){r.b=Math.min(7,r.b+1);r.due=now+GAP[r.b]}
+    if(deep&&r.b>=3)r.m=1;
+  }else{S.ng++;r.weak=2;r.b=Math.max(0,Math.min(2,r.b-2));r.due=now;r.m=0}
 }
-const level=en=>{const r=S.w[en];return !r?0:r.b>=3?3:r.b>=2?2:1};
+const level=en=>{const r=S.w[en];return !r?0:r.m?3:r.b>=2?2:1};
 const LV=['まだ','であった','もうすこし','マスター'];
 const weakWords=()=>WORDS.filter(w=>S.w[w.en]&&S.w[w.en].weak>0);
-const dueWords=()=>WORDS.filter(w=>{const r=S.w[w.en];return r&&!r.weak&&Date.now()>=r.due});
+const dueWords=()=>WORDS.filter(w=>{const r=S.w[w.en];return r&&!r.weak&&Date.now()>=r.due}).sort((a,b)=>S.w[a.en].due-S.w[b.en].due);
 
 /* ---------- 音 ---------- */
 let AC;
@@ -948,7 +974,7 @@ const modes=()=>`<div class="seg">${MODES.map(([k,n])=>`<button class="${S.mode=
 const doneIn=a=>AREAS[a].filter(i=>S.stars[i]).length;
 const areaOpen=a=>a===0||doneIn(a-1)>=3||S.stars['b'+(a-1)]>0||AREAS[a].some(i=>S.stars[i]);
 const nextUp=()=>{for(let a=0;a<NAREA;a++)if(areaOpen(a))for(const i of AREAS[a])if(!S.stars[i])return i;return null};
-const reviewList=()=>[...shuf(weakWords()),...shuf(dueWords())].slice(0,10);
+const reviewList=()=>[...shuf(weakWords()),...dueWords()].slice(0,10);
 const best=k=>{const b=S.bt[k+'-'+S.mode];return b?`${b.t.toFixed(1)}びょう`:''};
 const misDone=()=>MIS.filter(([,k,n])=>today()[k]>=n).length;
 let page='home';
@@ -959,10 +985,12 @@ function home(){
   <h1 class="logo disp" aria-label="コエコロ">${[...'コエコロ'].map((c,i)=>`<span style="color:${RB[i]};animation-delay:${i*.12}s">${c}</span>`).join('')}</h1>
   <div class="sp"></div>
   ${modes()}
-  <button class="btn go disp" data-a="play" data-k="${nx==null?'r':nx}">スタート！<small>${nx==null?'ぜんぶクリア！ ランダムコース':`${STAGES[nx].icon} ${STAGES[nx].name}`}</small></button>
+  ${!S.mic&&ROAD.can?'<button class="pill voice" data-a="voice">👆 ボタンで 遊んでいるよ。🎤 声に もどす</button>':''}
+  <div class="plays"><button class="btn go disp" data-a="play" data-k="${nx==null?'r':nx}">スタート！<small>${nx==null?'ぜんぶクリア！ ランダムコース':`${STAGES[nx].icon} ${STAGES[nx].name}`}</small></button>
+  <div class="rand" role="group" aria-label="ランダム"><b class="disp">🎲 ランダム</b>${[1,2,3].map(l=>`<button class="btn ${S.lv===l?'on':''}" data-a="play" data-k="r${l}" aria-label="ランダム 難しさ${l}">${'★'.repeat(l)}<small>${['かんたん','ふつう','むずかしい'][l-1]}</small></button>`).join('')}</div></div>
   <nav class="dock">
    <button class="btn" data-a="map"><i>🗺️</i>コース</button>
-   <button class="btn" data-a="play" data-k="w" ${rv?'':'disabled'}><i>🎯</i>ニガテ${rv?`<em>${Math.min(rv,99)}</em>`:''}</button>
+   <button class="btn" data-a="play" data-k="w" ${rv?'':'disabled'}><i>🎯</i>おさらい${rv?`<em>${Math.min(rv,99)}</em>`:''}</button>
    <button class="btn" data-a="balls"><i>${pic(S.ball)}</i>ボール${pull?`<em>${pull}</em>`:''}</button>
    <button class="btn" data-a="words"><i>📖</i>たんご</button>
   </nav>`,'home');
@@ -996,10 +1024,12 @@ function pull(){
      ${S.ball!==b.id?`<button class="btn red" data-a="ballg" data-k="${b.id}">この ボールで 走る！</button>`:''}${S.coins>=100?'<button class="btn pur" data-a="again">もう1回 まわす</button>':''}<button class="btn" data-a="balls">OK</button>`)};
 }
 /* ほかの端末へ うつす */
-const pack=()=>{const o={...S,w:WORDS.map(w=>{const r=S.w[w.en];return r?`${r.b}${r.weak}${Math.round(r.due/36e5).toString(36)}`:''}).join(',')};return 'CR1.'+btoa(unescape(encodeURIComponent(JSON.stringify(o))))};
+const pack=()=>{const o={...S,w:WORDS.map(w=>{const r=S.w[w.en];return r?`${r.b}${r.weak+r.m*3}${Math.round(r.due/36e5).toString(36)}`:''}).join(',')};return 'CR2.'+btoa(unescape(encodeURIComponent(JSON.stringify(o))))};
 function unpack(t){
-  t=t.replace(/\s/g,'');if(!t.startsWith('CR1.'))throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(t.slice(4))))),w={};if(typeof o.coins!=='number'||typeof o.w!=='string')throw 0;
-  o.w.split(',').forEach((x,i)=>{if(x&&WORDS[i])w[WORDS[i].en]={b:+x[0],weak:+x[1],due:parseInt(x.slice(2),36)*36e5}});return Object.assign(fresh(),o,{w});
+  t=t.replace(/\s/g,'');const v=t.slice(0,4);if(v!=='CR1.'&&v!=='CR2.')throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(t.slice(4))))),w={};
+  if(!o||typeof o.coins!=='number'||typeof o.w!=='string'||!o.stars||!o.balls)throw 0;
+  o.w.split(',').forEach((x,i)=>{if(!x||!WORDS[i])return;if(!/^\d\d[0-9a-z]{1,8}$/.test(x))throw 0;const q={b:+x[0],weak:+x[1]%3,due:parseInt(x.slice(2),36)*36e5};if(v==='CR2.')q.m=+(+x[1]>2);w[WORDS[i].en]=q});
+  return clean({...o,w});
 }
 function move(){overlay(`<b class="big disp">記録を うつす</b><p class="small" style="text-align:left">今の端末で「コードを コピー」し、メモなどで送って、新しい端末で貼り付けて「よみこむ」を押します。読み込むと、その端末の記録は置きかわります。</p><textarea id="code" aria-label="ひっこしコード"></textarea><button class="btn red" data-a="copy">コードを コピー</button><button class="btn" data-a="load">貼り付けた コードを よみこむ</button><p class="small" id="mvmsg" aria-live="polite"></p><button class="btn" data-a="close">とじる</button>`)}
 
@@ -1014,14 +1044,16 @@ function parent(){
   screen(head('おうちの人へ')+`<section class="card small"><b style="font-size:17px">学習のようす</b><br>
    マスター ${n(3)}語 / もうすこし ${n(2)}語 / 出会った ${n(1)}語 / まだ ${n(0)}語（全${WORDS.length}語）<br>3回以内に通じた割合 ${tot?Math.round(S.ok/tot*100)+'%':'まだ記録なし'}・今日言えた単語 ${today().ok}回・遊んだ日 ${S.days}日<br>
    いまの苦手：${wk.length?wk.slice(0,20).map(w=>`${w.en}（${w.ja}）`).join('、'):'なし'}</section>
-  <section class="card small"><b style="font-size:17px">しくみ</b><br>判定は「その単語に聞こえたか」までで、発音の採点ではありません。初心者向けに甘めにしてあり、似た音の単語も正解にします。3回通じなかった単語は、コースの後半と「ニガテれんしゅう」でもう一度出ます。<br>
-   言えた単語は10分後、1日後、3日後と間をあけて復習に回ります。「マスター」になるのは、日本語だけのモードで、日をまたいで英語を言えたときです。<br>
+  <section class="card small"><b style="font-size:17px">しくみ</b><br>判定は「その単語に聞こえたか」までで、発音の採点ではありません。少しのずれは正解にしますが、ballとbowlのように別の単語に聞こえたときは「おしい！」と出て、言い直しになります。2回通じないとお手本が流れ、3回通じなかった単語は、コースの後半と「おさらい」でもう一度出ます。<br>
+   言えた単語は10分後、1日後、3日後、7日後と、間をのばしながら「おさらい」に回ります。「マスター」になるのは、日本語だけのモードで、日をまたいで、お手本を聞かずに英語を言えたときです。<br>
+   「ランダム」は全部の単語から10こずつ出ます。★は身近なもの、★★はくらしや動き、★★★は短いつなぎの言葉や長い単語が中心で、難しいほどコインが増えます。難しさはこのゲーム独自の分け方です。<br>
    課金と広告はなく、ガチャはゲーム内のコインだけで回ります。1日のミッションが終わると「おしまいでOK」と表示します。<br>
    単語は中学1年前半レベルを目安に、独自に選んだものです。検定試験の前は、過去問や市販の単語帳も使ってください。</section>
   <section class="card small"><b style="font-size:17px">このゲームについて</b><br>個人が作った無料の英単語ゲームです。会員登録、課金、広告、アクセス解析はありません。<br>声の判定にはブラウザの音声認識を使うため、声の音声がブラウザの提供元（GoogleやAppleなど）に送られることがあります。送りたくない場合は、下の「判定」を自分で押す方式に切り替えてください。<br>このゲーム自体は、録音も個人情報も集めません。学習の記録は、この端末のブラウザの中だけに保存されます。<br>英検®は、公益財団法人 日本英語検定協会の登録商標です。このゲームは、同協会の承認や推奨、その他の検討を受けたものではありません。</section>
   <section class="card small"><b style="font-size:17px">端末について</b><br>記録は、遊んだ端末のブラウザの中だけに残ります。端末どうしの自動同期はないので、移すときは「記録を うつす」を使ってください。iPhone・iPadのSafariでは、しばらく開かないと記録が消えることがあるため、ときどきコードを控えておくと安心です。<br>iPhone・iPadでは「ホーム画面に追加」から開くと声の判定が動かないことがあります。Safariで開いて、ブックマークしてください。</section>
   <button class="btn" data-a="move">記録を うつす・控える</button>
   <button class="btn" data-a="mic" ${ROAD.can?'':'disabled'}>${!ROAD.can?'このブラウザは 声の判定に 未対応':S.mic?'判定：🎤 声':'判定：👆 自分で「言えた！」を おす'}</button>
+  <button class="btn" data-a="calm" ${lessMotion?'disabled':''}>エフェクト：${calm?'ひかえめ':'はげしい'}${lessMotion?'（端末の設定に合わせています）':''}</button>
   <button class="btn" data-a="snd">こうか音：${S.sound?'オン':'オフ'}</button>
   <button class="btn" data-a="reset">データを ぜんぶ けす</button>`);
 }
@@ -1038,7 +1070,14 @@ fourteen:14|sixteen:16|seventeen:17|eighteen:18|nineteen:19|sixty:60|seventy:70|
 late:rate|later:letter|pen:pan|art:heart|club:crab|word:world|wall:war|floor:flower flour|lamp:ramp|glass:grass|bowl:ball|fork:folk|doll:dull|ball:bowl|tie:thai|ring:link|arm:am|neck:nick|tooth:truth|knee:me|back:bag|toe:tow|heart:hurt art
 road:load rode|place:praise plays|world:word|farm:firm|gym:jim|ship:sheep|store:stole|high:hi|free:flea three|great:grape|large:lodge|same:sam|sure:shore|see:sea c|say:se|ask:us|ride:light|climb:crime|ski:sky|call:cole|leave:live|need:knead|hear:here|turn:tan|think:sink|love:rub
 you:u|it:eat|this:these|these:this|those:does|me:mi|him:hymn|them:then|us:as|at:add|by:buy bye|for:four 4|to:two too 2|of:off|and:end|or:oar|so:sew|too:two to 2|here:hear|there:their theyre|then:than|well:will|no:know|hello:hallo|goodbye:bye`.split(/[|\n]/).forEach(l=>{const [k,v]=l.split(':');ALT[k]=v.split(' ')});
+'donut:doughnut|wait:weight|great:grate|jeans:genes|find:fined|flower:flour'.split('|').forEach(l=>{const [k,v]=l.split(':');ALT[k]=[...new Set([...(ALT[k]||[]),v])]});
 const LOW=new Set(WORDS.flatMap(w=>[w.en.toLowerCase(),w.en.toLowerCase().replace(/ /g,'')]));
+// 別の出題語は、同じ音のもの（HOMO）だけ正解にする。それ以外は「おしい！」と知らせて もう一度
+const HOMO=new Set('meat meet,two to,two too,to too,four for,red read,blue blew,hour our,right write,sun son,sea see,know no,buy by,here hear,there their,eye i,close clothes'.split(',').flatMap(p=>{const [a,b]=p.split(' ');return[a+' '+b,b+' '+a]}));
+const FAR='bus:bath|head:had|dad:dead|cold:called|cool:coal|left:lift|long:wrong|old:hold|sick:thick|cat:cut|hat:hut|hair:here|bird:burt|third:bird|heart:hurt|say:se|well:will|place:praise plays|tenth:tense|tooth:truth|turn:tan|love:rub|at:add|and:end|of:off|those:does|his:hes|free:flea tree|three:tree|tree:three|who:hoo|cap:cop|walk:woke|sing:thing|sit:seat|run:ran|climb:crime|bread:red|ride:light'.split('|').map(l=>l.split(':'));
+const NEAR={};for(const k in ALT){const e=k.toLowerCase(),far=(FAR.find(f=>f[0]===k)||[,''])[1].split(' ');NEAR[k]=ALT[k].filter(x=>far.includes(x)||LOW.has(x)&&x!==e&&!HOMO.has(e+' '+x));ALT[k]=ALT[k].filter(x=>!NEAR[k].includes(x))}
+// つづりが近くても、意味の違う よくある単語は 正解にしない
+const REAL=new Set('donkey money sheet steep sweep sheen hoarse horde morse torse worse purse nurse curse blouse mousse moose house louse tier tiler timer ample apply range arrange crape drape gape grace grade graph grave gaze rape grate gripe grope each leach peace pouch perch preach reach poach demon felon carry sherry parrot union onions brand break bream breed broad dread cheesy piazza curly curvy furry hurry curb salary bunch hunch launch munch punch lurch danger diner inner sinner winner thinner dancer cater dated eater later water wager wafer waiter wader walter wander toffee rookie bookie juicy farther feather gather lather rather bather other another bother smother mister sitter blister friend fried fiend preacher reacher ginger hinge linger ringer singe sinker stinger swinger winger throw threw even sever sewn height might sight tight fight light weight bright flight slight dirty shirty fort forth forty nifty bellow fellow mellow greed greet greek preen whine whit whiten while whole block bleak brick slack blown crown drown frown grown brow calor colon sundry sunday march marsh match arch merge month moth mouth sprint spring string strong sprang bummer simmer drummer summary hinter winder winner wilt wonder wander winter moaning mourning warning boring knight tidy toddy shool school chain chore cheer choir hair erase erased easer rule ruler fiction clash clasp crass music magic use louse kitten kitchen chicken thicken witch widow window able cable fable stable tablet tale block lock flock clock cloak click cluck hone prone phony shone stone bone commuter compute picture pitcher better fetter litter setter getter shift shirk skirt squirt sweat seater dress press stress shoe classes south youth moth beach bench bleach breach mount fountain diver giver liver rider rivet rover never fever street stream greet brain drain grain strain trail trait twain plan planet plank plant slower flow lower power plow piano comic cosmic conic move moved movies part party partly pastry patty dirty hobbit lobby bobby prevent represent patent funny bunny sonny runny gunny cloud rain rainy brainy showy snow blowing wind wing windy leather feather whether heather weather mall small smell stall spell sharp shore shorn shot shout sort short shirt happen happy snappy angry hungry thirst fired hired tied timed tire wired sleep sleet steep difficulty beauty beautifully bright fright light might night glance dance lance france trance drunk drank brink trink drink wrote wrist rite whit peak speck spear sneak speech speaker listed closer closet closed clone chose lose sand stand strand stood seep sleek steep clear glean lean clean sturdy steady touch each teach start stare smart star starve state dart start were there whole hose those whose while witch under thunder wonder blunder offer after alter often soften before heir their they through away harden pardon garden animal hamster fruit fruity vegetarian steal steam stake sneak speak stick streak boast coast roast taste test sugary better batter bitter cutter mutter gutter butler button handy sandy randy caddy cannot don needle poodle doodle desert honey hone phoney curse nurse pivot plot cancer dander rancher former warmer armour river driver factor doctor actress waiter written prayer layer flyer laughter slaughter patent parrot apparent chill chilly child purple righty weighty mighty fist list thirst froth filth fifth tent teeth tense tennis latter laser labor matter letter yearly nearly dearly clearly gain against reason seasons lesson lessen paper pepper piper tower store stormy history stony flour blood flood gloss grass glass plate late palate plot slate place wife nice life spook spool swoon trowel vowel towel packet racket pocket pant paint panties jean stocks sock glove lover batch catch hatch latch patch witch swatch water ballet mallet walled finder fringe linger truth booth earth hearth hearty heat hostel motel hotel score shore snore stole stone storm stare theatre cheater heater studio bridge bride ridge palace peace plays would word worlds churches truck track trick trunk truce struck ruby sort spot spurt sporty shipping skimming seating wishing camping cramping flu flute crumpet concept concern convert puzzled muzzle root rowboat china chin chine korean prince prance franc germ pain spin spine spawn stain great greet treat create petty pretty barge largely kettle reddy ready already heady popper interesting delirious religious malicious strange string stroke drove derive arrive climate clown clam paid point pint saint faint plaint print marry carried curry carton vista leaf leaves heave weave lease believe practical envoy thank thing thick thin tank sink blink blush bush crush rush theme these goose those abound ground bound aground therefore three really rally leally yell cello hollow release pleased worry sorrow lorry'.split(' ').filter(x=>!LOW.has(x)));
 
 /* ---------- コース（声でころがす） ---------- */
 const ROAD=(()=>{
@@ -1051,14 +1090,20 @@ let G=null,rec=null,netErr=0;const cur=()=>G&&G.ws[G.i];
 
 /* 声の判定 */
 function lev(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return p[b.length]}
-// 「日本語だけ」では 同じ意味の別の単語も正解にする
-const SAME=[['shop','store'],['photo','picture'],['by','near'],['big','large'],['small','little'],['say','tell','speak','talk'],['street','road'],['father','dad'],['mother','mom'],['grandfather','grandpa'],['grandmother','grandma'],['like','love'],['boat','ship'],['good','nice','fine','great'],['cute','pretty','beautiful'],['dish','plate'],['class','lesson'],['too','also'],['sit','sit down'],['stand','stand up'],['homework','home work'],['clock','watch'],['listen','hear'],['look','see'],['sad','unhappy'],['they','them'],['goodbye','bye']];
-const matchAny=(t,w)=>matches(t,w)||G.mode==='ja'&&SAME.some(g=>g.includes(w.en)&&g.some(x=>x!==w.en&&BY[x]&&matches(t,BY[x])));
+// 「日本語だけ」では、同じ意味の別の言い方も正解にする。SAMEは出題語どうしなので、通れるけれど マスターにはしない
+const SAME=[['shop','store'],['photo','picture'],['by','near'],['big','large'],['small','little'],['speak','talk'],['street','road'],['father','dad'],['mother','mom'],['grandfather','grandpa'],['grandmother','grandma'],['like','love'],['boat','ship'],['good','nice','great'],['nice','kind'],['great','fine'],['cute','pretty','beautiful'],['dish','plate'],['class','lesson'],['too','also'],['sit','sit down'],['stand','stand up'],['listen','hear'],['look','see'],['wake up','get up'],['draw','paint'],['swimming','swim'],['skiing','ski'],['high','tall']];
+const ALSO={plane:['airplane','aeroplane'],bike:['bicycle'],phone:['telephone','smartphone','cell phone'],fall:['autumn'],'thank you':['thanks'],hello:['hi','good afternoon'],goodbye:['bye','see you'],'excuse me':['sorry'],skating:['skate'],fishing:['fish'],camping:['camp'],shopping:['shop'],bathroom:['toilet','restroom','bath'],wallet:['purse'],America:['usa','us','united states'],difficult:['hard'],child:['kid'],present:['gift'],'police officer':['policeman','police'],'table tennis':['ping pong'],movie:['film'],sofa:['couch'],pants:['trousers'],candy:['sweets'],soccer:['football'],math:['mathematics'],sick:['ill'],computer:['pc'],delicious:['yummy'],near:['close to'],happy:['glad'],museum:['art museum'],'watch TV':['watch television'],truck:['lorry'],store:['shop']};
+const other=(t,w)=>(ALSO[w.en]||[]).some(x=>hears(t,x));
+const twin=(t,w)=>SAME.some(g=>g.includes(w.en)&&g.some(x=>x!==w.en&&BY[x]&&matches(t,BY[x])));
+const matchAny=(t,w)=>matches(t,w)||G.mode==='ja'&&(other(t,w)||twin(t,w));
+const toks=t=>t.toLowerCase().replace(/[,'’.]/g,'').replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(Boolean);
+const hears=(t,x)=>(' '+toks(t).join(' ')+' ').includes(' '+x+' ');
+const near=(t,w)=>(NEAR[w.en]||[]).some(x=>hears(t,x));
 function matches(text,w){
-  const t=text.toLowerCase().replace(/[,'’.]/g,'').replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(Boolean),en=w.en.toLowerCase(),e=en.replace(/[^a-z]/g,''),alt=ALT[w.en]||[],lim=e.length>=6?2:e.length>=5?1:0;
+  const t=toks(text),en=w.en.toLowerCase(),e=en.replace(/[^a-z]/g,''),alt=ALT[w.en]||[],lim=e.length>=9?2:e.length>=5?1:0;
   const c=[...t,...t.slice(1).map((x,i)=>t[i]+x),...t.slice(2).map((x,i)=>t[i]+t[i+1]+x),...t.slice(3).map((x,i)=>t[i]+t[i+1]+t[i+2]+x)];
   // ほかの出題語そのものに聞こえたときは「おしい」あつかいにしない（Sunday と Monday など）
-  return c.some(x=>x===e||x===e+'s'||alt.includes(x)||lim&&!LOW.has(x)&&!/\d/.test(x)&&lev(x,e)<=lim);
+  return c.some(x=>x===e||x===e+'s'||alt.includes(x)||lim&&!LOW.has(x)&&!REAL.has(x)&&!/\d/.test(x)&&lev(x,e)<=lim);
 }
 function startRec(){
   if(!G||!S.mic||!SR||G.mute||rec||G.st==='goal'||G.st==='idle')return;
@@ -1070,8 +1115,11 @@ function startRec(){
       const R=e.results[i],alts=[...R].map(a=>a.transcript.trim()).filter(Boolean);if(!alts.length)continue;
       const w=cur();if(me.st!=='run'||!w){hit.add(i);continue}
       const m=alts.some(a=>matchAny(a,w));
-      if(hit.has(i)){if(m&&w.en!==me.prev){w.log.push('○ '+alts[0]);pass()}continue}
-      me.heard=alts[0];
+      if(hit.has(i)){if(m&&!(me.prev||'').split(' ').includes(w.en)){w.log.push('○ '+alts[0]);pass()}continue}
+      // 前の単語の結果が 遅れてもう一度 届いたときは、まちがいに数えない
+      if(!m&&me.prev&&me.t-me.pt<1.5&&alts.some(a=>matches(a,BY[me.prev]))){if(R.isFinal)hit.add(i);continue}
+      me.heard=alts[0];me.close=!m&&alts.some(a=>near(a,w));
+      if(m&&!alts.some(a=>matches(a,w)||other(a,w)))w.twin=true;
       if(m||me.miss>=3){hit.add(i);w.log.push('○ '+alts[0]);pass()}
       else if(R.isFinal){hit.add(i);w.log.push('× '+alts.join(' / '));wrong()}
     }
@@ -1087,7 +1135,7 @@ function startRec(){
 function stopRec(){const r=rec;rec=null;if(r)try{r.abort()}catch(e){}if(G)G.live=false}
 // お手本。流れている間は マイクもタイマーも止める
 function model(){
-  if(!G||G.st!=='run'||!cur()||!synth||G.hid)return;const me=G,id=me.muteId=(me.muteId||0)+1;me.mute=true;stopRec();status();
+  if(!G||G.st!=='run'||!cur()||!synth||G.hid)return;const me=G,id=me.muteId=(me.muteId||0)+1;cur().hint=true;me.mute=true;stopRec();status();
   if(synth.speaking||synth.pending)synth.cancel();
   utt=new SpeechSynthesisUtterance(cur().en);if(voice)utt.voice=voice;utt.lang='en-US';utt.rate=.8;
   let d=false;const end=()=>{if(d)return;d=true;setTimeout(()=>{if(G===me&&me.muteId===id&&!me.hid){me.mute=false;startRec();status()}},250)};
@@ -1095,16 +1143,21 @@ function model(){
 }
 
 /* 進行 */
+const LVMUL=[1,1,1.2,1.5];let lastR=new Set();
 function play(k){
   if(S.mic&&SR&&!S.ack)return overlay(`<b class="big disp">おうちの人へ</b><p class="small" style="text-align:left">声の判定にマイクを使います。声の音声が、ブラウザの提供元（GoogleやAppleなど）に送られることがあります。このゲームは録音も個人情報も集めません。</p><button class="btn red" data-a="ack" data-k="${k}">わかった！ はじめる</button><button class="btn" data-a="nomic" data-k="${k}">マイクを 使わずに 遊ぶ</button>`);
-  let ws=k==='w'?reviewList():k==='r'?shuf(WORDS).slice(0,10):shuf(STAGES[k].words);if(!ws.length)return home();
+  let ws=k==='w'?reviewList():/^r\d?$/.test(k)?rand(+k[1]||0):shuf(STAGES[k].words);if(!ws.length)return home();
   stop();ac();if(synth)synth.cancel();ovs.innerHTML='';app.hidden=true;$('#c').hidden=$('#hud').hidden=false;
   const off=rnd(6);
-  G={k,st:'wait',mode:S.mode,ws:ws.map((w,i)=>mk(w,i,off)),n0:ws.length,off,i:0,z:0,v:0,t:0,streak:0,max:0,miss:0,first:0,gain:0,sp:[],ball:COL[off],roll:0,stop:0,shake:0,flash:0,punch:0,pop:null,heard:'',ring:[],sky:SKY[k>=0?Math.floor(k/3)%6:rnd(6)],old:S.bt[k+'-'+S.mode]};
+  // iPad・iPhoneは、タップの中で一度 音声を動かしておかないと、あとの自動お手本が鳴らない
+  if(synth)try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='en-US';synth.speak(u)}catch(e){}
+  G={k,mic:!!(S.mic&&SR),mul:LVMUL[+String(k)[1]]&&/^r\d$/.test(k)?LVMUL[+k[1]]:1,shown:0,st:'wait',mode:S.mode,ws:ws.map((w,i)=>mk(w,i,off)),n0:ws.length,off,i:0,z:0,v:0,t:0,streak:0,max:0,miss:0,first:0,gain:0,sp:[],ball:COL[off],roll:0,stop:0,shake:0,flash:0,punch:0,pop:null,heard:'',ring:[],sky:SKY[k>=0?Math.floor(k/3)%6:rnd(6)],old:S.mic&&SR?S.bt[k+'-'+S.mode]:null};
   sh=[];$('#dots').innerHTML=G.ws.map(()=>'<i></i>').join('');$('#diff').textContent='';show();status();last=0;const me=G;
   run(me);
   if(S.mic&&SR)startRec();else count();
 }
+// ランダム：直前の10語は さける
+function rand(l){const all=l?WORDS.filter(w=>w.lv===l):WORDS,ws=shuf(all.filter(w=>!lastR.has(w.en))).slice(0,10);lastR=new Set(ws.map(w=>w.en));if(l){S.lv=l;save()}return ws}
 const mk=(w,i,off)=>{const gold=Math.random()<.13;return{...w,z:(i+1)*GAP+14,c:gold?GOLD:COL[(i+off)%6],gold,log:[],miss:0}};
 const run=me=>requestAnimationFrame(function f(t){if(G===me){loop(t);requestAnimationFrame(f)}});
 // メニューのうしろで ころがしておく
@@ -1113,15 +1166,15 @@ function idle(){
   G={st:'idle',ws:[],i:0,z:rnd(300),v:11,t:0,streak:5,roll:0,stop:0,shake:0,flash:0,punch:0,pop:null,ring:[],sky:SKY[0],ball:'#ff4f9a'};run(G);
 }
 function stop(){if(!G)return;stopRec();G=null;if(synth)synth.cancel();$('#c').hidden=$('#hud').hidden=true}
-function count(){const me=G;me.st='count';me.cd=3;(function f(){if(G!==me)return;if(!me.cd){me.st='run';me.v=BASE;sfx.fever();status();return}tone(me.cd===1?880:660,0,.12);setTimeout(()=>{me.cd--;f()},600)})()}
+function count(){const me=G;me.st='count';me.cd=3;(function f(){if(G!==me)return;if(!me.cd){me.st='run';me.shown=performance.now();me.v=BASE;sfx.fever();status();return}tone(me.cd===1?880:660,0,.12);setTimeout(()=>{me.cd--;f()},600)})()}
 function show(){
-  const w=cur(),m=G.mode,e=w.em?w.em+' ':'';$('#card').className='';
+  const w=cur(),m=G.miss>=3?'both':G.mode,e=w.em?w.em+' ':'';$('#card').className='';G.shown=performance.now();$('#spk').classList.remove('look');
   $('#w').innerHTML=m==='both'?`<span class="en">${w.en}</span><small>${e}${w.ja}</small>`:m==='en'?`<span class="en">${w.en}</span>`:`<span class="jw">${e}${w.ja}</span>`;
 }
 function status(){
-  if(!G)return;const mic=S.mic&&SR;$('#lv').className=G.live&&!G.mute?'on':'';$('#said').hidden=!(G.st==='run'&&cur()&&(!mic||G.miss>=3||G.stop>8)&&!G.mute);
-  $('#mt').textContent=G.st==='wait'?'マイクを「許可」してね':G.hid?'ストップ中':G.mute?'お手本を きいてね（タイムは 止まってるよ）':!mic?'声に出して 言ったら ボタンを おそう':
-    G.miss>=3?'お手本の まねを して 言えば 通れるよ！':G.heard?`きこえた：${G.heard}`:'英語で 言ってみよう！';
+  if(!G)return;const mic=S.mic&&SR;$('#lv').className=G.live&&!G.mute?'on':'';$('#said').hidden=!(G.st==='run'&&cur()&&(!mic?G.ready:G.miss>=3||G.stop>8)&&!G.mute);
+  $('#mt').textContent=G.st==='wait'?'マイクを「許可」してね':G.hid?'ストップ中':G.mute?'お手本を きいてね（タイムは 止まってるよ）':!mic?(G.ready?'言えたら ボタンを おそう':'声に出して 言ってみよう！'):
+    G.miss>=3?'お手本の まねを して 言えば 通れるよ！':G.heard?`${G.close?'おしい！ ':''}きこえた：${G.heard}${G.miss?`（あと${3-G.miss}回）`:''}`:G.miss?`もう一度！（あと${3-G.miss}回）`:G.stop>3?'わからないときは 🔊を おしてね':'英語で 言ってみよう！';
 }
 function wrong(){
   if(G.miss>=3)return;const w=cur();G.miss++;w.miss++;G.streak=0;const c=$('#card');c.className='';void c.offsetWidth;c.className='no';tone(240,0,.2,'triangle',.12,150);
@@ -1129,51 +1182,52 @@ function wrong(){
     learn(w.en,false);w.fail=true;
     // 言えなかった単語は コースの さいごに もう一度（2つまで）
     if(!w.re&&G.ws.length<G.n0+2){const x=mk(BY[w.en],G.ws.length,G.off);x.re=true;G.ws.push(x);$('#dots').append(document.createElement('i'))}
-    save();model();
-  }
+    save();show();c.className='no';model();
+  }else if(G.miss===2)model();
 }
 function pass(btn){
-  const w=cur();if(!w||w.open||G.st!=='run')return;w.open=true;G.prev=w.en;if(btn)w.log.push('ボタン');
+  const w=cur();if(!w||w.open||G.st!=='run'||btn&&$('#said').hidden)return;w.open=true;G.prev=w.en;if(btn)w.log.push('ボタン');
   const mic=S.mic&&SR;
-  if(!w.fail&&!(btn&&mic))learn(w.en,true,G.mode==='ja'?5:2);
+  if(!w.fail&&!(btn&&mic))learn(w.en,true,G.mode==='ja'&&!btn&&!w.hint&&!w.twin);
   if(!w.miss&&!(btn&&mic)){if(!w.re)G.first++;G.streak++;G.max=Math.max(G.max,G.streak);const t=today();t.cmb=Math.max(t.cmb,G.streak)}else G.streak=0;
   playedToday();
-  let c=8+Math.min(6,G.streak);if(w.gold)c*=3;c=Math.round(c*(1+bonus()/100));w.coin=c;G.gain+=c;S.coins+=c;save();
+  let c=8+Math.min(6,G.streak);if(w.gold)c*=3;c=Math.round(c*G.mul*(1+bonus()/100));w.coin=c;G.gain+=c;S.coins+=c;save();
   G.sp.push(G.t);const o=G.old&&G.old.sp[G.i],df=$('#diff');
   if(o!=null&&G.ws.length===G.n0){const d=G.t-o;df.textContent=(d<=0?'−':'＋')+Math.abs(d).toFixed(1);df.className='disp '+(d<=0?'fast':'slow')}
   $('#dots').children[G.i].style.background=w.c;tone(900,0,.1,'sine',.12,1500);
-  const me=G,i=G.i;G.i++;G.miss=0;G.stop=0;G.heard='';
+  const me=G,i=G.i;G.pt=G.t;G.i++;G.miss=0;G.stop=0;G.heard='';G.close=G.ready=false;G.shown=Infinity;$('#spk').classList.remove('look');
   $('#card').className='ok';$('#w').innerHTML=`<span class="en">${w.en}</span><small>${w.em?w.em+' ':''}${w.ja}</small>`;
-  setTimeout(()=>{if(G===me&&me.i===i+1&&cur())show()},700);status();
+  setTimeout(()=>{if(G===me&&me.i===i+1&&cur()){show();status()}},w.twin?1300:700);status();
 }
 const POP=['ナイス！','いいね！','すごい！','さいこう！','とまらない！','レインボー！！','むてき！！','かみがかり！！','でんせつ！！！'];
 function smash(w){
   const s=G.streak;G.ball=w.c;[1,1.25,1.5,2].forEach((m,i)=>tone(SC[Math.min(s,9)]*m,i*.045,.2,'triangle',.12));tone(150,0,.28,'sawtooth',.13,42);
   if(w.gold)[1319,1568,2093,2637,3136].forEach((f,i)=>tone(f,.1+i*.06,.2,'square',.06));if(s===5)sfx.fever();
-  G.shake=calm?0:1+Math.min(s,6)*.08;G.flash=calm?0:.28;G.punch=calm?0:1;
+  G.shake=calm?0:.6;G.flash=calm||s>=5&&s%2?0:.2;G.punch=calm?0:1;
   G.pop={t:0,x:w.gold?'ゴールド！！':POP[Math.min(s,8)],s,c:w.coin};
-  const b=ballPos(),n=calm?12:80+Math.min(s,8)*14;
-  for(let i=0;i<3&&!calm;i++)G.ring.push({x:b.x,y:b.y-b.r,t:-i*.09,c:[w.c,'#fff',COL[(s+i)%6]][i]});
-  for(let i=0;i<n&&sh.length<520;i++){const E=BALLS[S.ball].e&&i%6===0&&BALLS[S.ball].e;const a=Math.random()*6.28,p=6+Math.random()*28;sh.push({x:b.x,y:b.y-b.r,vx:Math.cos(a)*p,vy:Math.sin(a)*p-6,r:6+Math.random()*26,a,va:(Math.random()-.5)*.5,l:1,e:E,k:w.gold&&i%2,c:s>=5?COL[i%6]:i%4?w.c:'#fff'})}
+  const b=ballPos(),fast=G.t-(G.ls??-9)<1.7,n=calm?12:fast?20:46+Math.min(s,8)*6;G.ls=G.t;if(fast)G.shake=G.flash=0;
+  for(let i=0;i<1&&!calm&&!fast;i++)G.ring.push({x:b.x,y:b.y-b.r,t:-i*.09,c:[w.c,'#fff',COL[(s+i)%6]][i]});
+  for(let i=0;i<n&&sh.length<520;i++){const E=BALLS[S.ball].e&&i%6===0&&BALLS[S.ball].e;const a=Math.random()*6.28,p=6+Math.random()*28;sh.push({x:b.x,y:b.y-b.r,vx:Math.cos(a)*p,vy:Math.sin(a)*p-6,r:E?8+Math.random()*16:4+Math.random()*11,a,va:(Math.random()-.5)*.5,l:1,e:E,k:w.gold&&i%2,c:COL[i%6]})}
 }
 function goal(){
-  const r=G;r.st='goal';stopRec();const T=Math.round(r.t*10)/10,av=T/r.n0,rk=av<=2.8?'S':av<=4?'A':av<=6?'B':'C',s=r.first===r.n0?3:r.first>=r.n0*.6?2:1,key=r.k+'-'+r.mode,course=r.k>=0;
+  const r=G;r.st='goal';stopRec();const T=Math.round(r.t*10)/10,av=T/r.n0,rk=av<=2.8?'S':av<=4?'A':av<=6?'B':'C',s=r.first===r.n0?3:r.first>=r.n0*.6?2:1,key=r.k+'-'+r.mode,course=r.k>=0,rl=/^r\d$/.test(r.k)?+r.k[1]:0,timed=r.mic&&(course||rl);
   let nb=false,bn=0,area=null;const t=today();t.stage++;
+  if(timed){nb=!r.old||T<r.old.t;if(nb)S.bt[key]={t:T,sp:course?r.sp.slice(0,r.n0).map(x=>Math.round(x*100)/100):[]}}
   if(course){
-    nb=!r.old||T<r.old.t;if(nb)S.bt[key]={t:T,sp:r.sp.slice(0,r.n0).map(x=>Math.round(x*100)/100)};
     const a=AREAS.findIndex(x=>x.includes(+r.k)),o=a+1<NAREA&&areaOpen(a+1);S.stars[r.k]=Math.max(S.stars[r.k]||0,s);
     if(a+1<NAREA&&!o&&areaOpen(a+1))area=a+2;if(doneIn(a)===AREAS[a].length&&!S.area[a]){S.area[a]=1;bn=150}
   }
   const ex=20+s*10+(nb&&r.old?20:0)+bn;S.coins+=ex;save();sfx.win();
   for(let k=0;k<7;k++)setTimeout(()=>{if(G!==r)return;const x=innerWidth*(.1+Math.random()*.8),y=innerHeight*(.12+Math.random()*.35);tone(300+k*80,0,.25,'sawtooth',.05,90);for(let i=0;i<(calm?5:48);i++){const a=i/48*6.28,p=5+Math.random()*12;sh.push({x,y,vx:Math.cos(a)*p,vy:Math.sin(a)*p-3,r:7+Math.random()*13,a,va:.2,l:1.3,c:COL[(i+k)%6]})}},k*170);
   setTimeout(()=>{if(G!==r)return;$('#hud').hidden=true;const nx=nextUp(),ms=[...new Map(r.ws.filter(w=>w.fail).map(w=>[w.en,w])).values()];
-    overlay(`<div class="res disp">ゴール！</div><div class="row" style="justify-content:center"><span class="rank disp">${rk}</span><div><b class="disp" style="font-size:34px">${T.toFixed(1)}</b>びょう<br>${course?nb?'<span class="rar rSR">じこベスト！</span>':`<span class="small">ベスト ${r.old.t.toFixed(1)}</span>`:''}</div></div>
+    overlay(`<div class="res disp">ゴール！</div><div class="row" style="justify-content:center">${r.mic?`<span class="rank disp">${rk}</span>`:''}<div><b class="disp" style="font-size:34px">${T.toFixed(1)}</b>びょう<br>${!r.mic?'<span class="small">声で 遊ぶと ランクが つくよ</span>':timed?nb?'<span class="rar rSR">じこベスト！</span>':`<span class="small">ベスト ${r.old.t.toFixed(1)}</span>`:''}</div></div>
     ${stars(s,'xl')}<p>一発で 通れた ${r.first} / ${r.n0}・さいこう ${r.max}れんぞく</p>
     ${bn?'<p><b>エリア ぜんぶクリア！ ボーナス 150コイン</b></p>':''}${area?`<p><b>エリア${area}が ひらいた！</b></p>`:''}
     ${ms.length?`<div class="small" style="text-align:left"><b>もういちど きいておこう</b>${ms.map(w=>`<div class="wl"><button class="spk" data-a="say" data-t="${w.en}" aria-label="${w.en}を きく">🔊</button><span class="en">${w.en}</span><span>${w.ja}</span></div>`).join('')}</div>`:''}
     <p style="font-size:22px">${GC}+${r.gain+ex}</p>
     ${course&&nx!=null?`<button class="btn red disp" style="font-size:20px" data-a="play" data-k="${nx}">つぎへ：${STAGES[nx].name}</button>`:''}
-    <button class="btn ${course&&nx!=null?'':'red'}" data-a="play" data-k="${r.k}">${course?'もういちど（タイムを ちぢめる）':'もういちど'}</button>
+    <button class="btn ${course&&nx!=null?'':'red'}" data-a="play" data-k="${r.k}">${course?'もういちど（タイムを ちぢめる）':rl||r.k==='r'?`🎲 つぎの 10こ！${rl?` ${'★'.repeat(rl)}`:''}`:'もういちど'}</button>
+    ${rl&&rl<3?`<button class="btn" data-a="play" data-k="r${rl+1}">${'★'.repeat(rl+1)} に ちょうせん</button>`:''}
     ${S.coins>=100?'<button class="btn pur" data-a="balls">ガチャを まわす</button>':''}<button class="btn" data-a="home">ホームへ</button>
     <details class="small" style="text-align:left"><summary>聞き取りの記録（おうちの人用）</summary>${r.ws.map(w=>`<div><b>${w.en}</b>：${w.log.map(x=>x.replace(/[<>&]/g,'')).join('、')}</div>`).join('')}</details>`)},1700);
 }
@@ -1200,11 +1254,13 @@ function wall(w,cz){
 function step(dt){
   const run=G.st==='run';
   if(run&&!G.mute)G.t+=dt;
+  // ボタンで遊ぶとき：単語が出てから 少したつまで ボタンを出さない（連打で 読まずに通れないように）
+  if(run&&!G.mic&&!G.ready&&cur()&&performance.now()-G.shown>1500){G.ready=true;status()}
   if(G.st==='idle'){G.z+=G.v*dt;G.roll+=G.v*dt}
   if(G.st==='run'||G.st==='goal'){
     const w=G.ws.find(w=>!w.gone);let top=BASE*(1+Math.min(G.streak,8)*.16)*(w&&w.open?2.3:1);
-    if(w&&!w.open){const d=w.z-2.2-G.z;if(d<12)top=Math.max(0,Math.min(top,d*2.2));if(d<.4){G.stop+=G.mute?0:dt;if(G.stop>8&&G.stop-dt<=8)status()}}
-    if(G.mute)top=Math.min(top,3);
+    if(w&&!w.open){const d=w.z-2.2-G.z;if(d<12)top=Math.max(0,Math.min(top,d*2.2));if(d<.4){G.stop+=G.mute?0:dt;const p=G.stop-(G.mute?0:dt),on=t=>G.stop>t&&p<=t;if(on(3)){$('#spk').classList.add('look');status()}if(on(6)&&!w.hint&&cur()===w)model();if(on(8))status()}}
+    if(G.mute)top=0;
     G.v+=(top-G.v)*Math.min(1,dt*6);G.z+=G.v*dt;G.roll+=G.v*dt;
     if(w&&!w.open)G.z=Math.min(G.z,w.z-2);
     if(w&&w.open&&G.z>=w.z-.3){w.gone=true;smash(w)}
@@ -1215,14 +1271,16 @@ function step(dt){
 function draw(){
   const z=G.z,cz=z-BZ,rb=G&&G.streak>=5,now=performance.now();
   g.save();g.translate((Math.random()-.5)*26*G.shake,(Math.random()-.5)*26*G.shake);{const k=1+G.punch*.07;g.translate(W/2,H*.5);g.scale(k,k);g.translate(-W/2,-H*.5)}
-  const sky=g.createLinearGradient(0,0,0,H*.6);sky.addColorStop(0,G.sky[0]);sky.addColorStop(1,rb?'#ff4f9a':G.sky[1]);g.fillStyle=sky;g.fillRect(-30,-30,W+60,H*1.5);if(G.st==='idle')g.translate(0,-H*(W<H?.13:.24));
+  const sky=g.createLinearGradient(0,0,0,H*.6);sky.addColorStop(0,G.sky[0]);sky.addColorStop(1,rb?'#ff4f9a':G.sky[1]);g.fillStyle=sky;g.fillRect(-30,-30,W+60,H*1.5);if(G.st==='idle')g.translate(0,-H*(W<H?.13:.3));
   g.fillStyle='#fff';for(let i=0;i<50;i++){const x=(i*197.3+ -bend(z)*4)%W;g.globalAlpha=.3+.5*((i*7)%10)/10;g.fillRect((x+W)%W,(i*83.7)%(H*.36),2+i%3,2+i%3)}g.globalAlpha=1;
   // 道：通りすぎた かべの色に そまっていく
+  // 5れんぞくからの虹：しまを流すと はげしく明滅するので、画面に固定した グラデーションを ゆっくり動かす
+  let RG;if(rb){RG=g.createLinearGradient(0,H*.36,0,H*1.02);for(let i=0;i<=12;i++)RG.addColorStop(i/12,`hsl(${(i*32+720-now/40%360)%360},95%,68%)`)}
   const N=calm?40:70,L=2.6,z0=Math.floor((cz+1)/L);
   for(let i=N;i>=0;i--){const a=(z0+i)*L,b=a+L;if(b<=cz+.7)continue;const za=Math.max(a,cz+.7),A=pr(-5,0,za,cz),B=pr(5,0,za,cz),C=pr(5,0,b,cz),D=pr(-5,0,b,cz),odd=(z0+i)&1;
-    let col=odd?'#f4efff':'#fff';if(rb)col=COL[(((z0+i)%6)+6)%6];else if(G){const p=G.ws.filter(w=>w.gone&&w.z<=a).pop();if(p)col=odd?p.c:p.c+'cc'}
-    quad(A,B,C,D,'#fff');quad(A,B,C,D,col);
-    const e=.45,A2=pr(-5-e,0,za,cz),D2=pr(-5-e,0,b,cz),B2=pr(5+e,0,za,cz),C2=pr(5+e,0,b,cz);{const k=rb?'#fff':(z0+i)&2?'#fff':COL[(((z0+i)>>2)%6+6)%6];quad(A2,A,D,D2,k);quad(B,B2,C2,C,k)}
+    let col=odd?'#f4efff':'#fff';if(rb)col=RG;else if(G){const p=G.ws.filter(w=>w.gone&&w.z<=a).pop();if(p)col=odd?p.c:p.c+'ee'}
+    quad(A,B,C,D,'#fff');quad(A,B,C,D,col);if(rb&&odd)quad(A,B,C,D,'#ffffff24');
+    const e=.45,A2=pr(-5-e,0,za,cz),D2=pr(-5-e,0,b,cz),B2=pr(5+e,0,za,cz),C2=pr(5+e,0,b,cz);{const k=rb||calm?'#fff':(z0+i)&2?'#fff':COL[(((z0+i)>>2)%6+6)%6];quad(A2,A,D,D2,k);quad(B,B2,C2,C,k)}
     if((z0+i)%4===0)for(const sx of [-8,8]){const p=pr(sx,0,b,cz),q=pr(sx,3+((z0+i)%3)+(calm?0:Math.sin(now/160+i)*1.2*(rb?2:1)),b,cz);g.fillStyle=COL[Math.abs((z0+i)>>2)%6];g.fillRect(p.x-p.s*.35,q.y,p.s*.7,p.y-q.y)}
   }
   if(G.ws.length){const last=G.ws.at(-1).z+20;if(last>cz+1){const a=pr(-5,0,last,cz),t=pr(-5,8,last,cz);g.fillStyle='#17132e';g.fillRect(a.x,t.y,a.s*.5,a.y-t.y);g.fillRect(a.x+a.s*9.5,t.y,a.s*.5,a.y-t.y);for(let i=0;i<10;i++)for(let j=0;j<2;j++){g.fillStyle=(i+j)&1?'#17132e':'#fff';g.fillRect(a.x+i*a.s,t.y+j*a.s,a.s+1,a.s+1)}}
@@ -1231,13 +1289,13 @@ function draw(){
   const v=G.v;if(v>19&&!calm){g.strokeStyle='#ffffffaa';for(let i=0;i<26;i++){const a=Math.random()*6.28,r=Math.max(W,H)*(.32+Math.random()*.2),l=v*(2+Math.random()*3);g.lineWidth=1+Math.random()*3;g.beginPath();g.moveTo(W/2+Math.cos(a)*r,H*.45+Math.sin(a)*r);g.lineTo(W/2+Math.cos(a)*(r+l),H*.45+Math.sin(a)*(r+l));g.stroke()}}
   // ボール
   const b=ballPos(),r=b.r,hop=G.st==='run'&&v<2?Math.abs(Math.sin(now/170))*r*.35:0,cy=b.y-r-hop,sk=BALLS[S.ball],gl=G.ball;
-  if(v>19&&!calm)for(let i=5;i>0;i--){g.globalAlpha=.34-i*.05;g.beginPath();g.arc(b.x+Math.sin(now/90+i)*r*.12*i,cy+r*.42*i,r*(1-i*.11),0,7);g.fillStyle=rb?COL[(i+Math.floor(now/80))%6]:gl;g.fill()}g.globalAlpha=1;
+  if(v>19&&!calm)for(let i=5;i>0;i--){g.globalAlpha=.34-i*.05;g.beginPath();g.arc(b.x+Math.sin(now/90+i)*r*.12*i,cy+r*.42*i,r*(1-i*.11),0,7);g.fillStyle=rb?COL[(i+Math.floor(now/500))%6]:gl;g.fill()}g.globalAlpha=1;
   // 光：かべの色にそまる。SR・SSRは いつも光る
   const R2=r*(sk.r==='SSR'?2.1:sk.r==='SR'?1.8:1.5)*(1+Math.sin(now/220)*.05),ag=g.createRadialGradient(b.x,cy,r*.8,b.x,cy,R2);ag.addColorStop(0,sk.r==='SSR'?`hsla(${now/8%360},100%,70%,.9)`:gl+'cc');ag.addColorStop(1,gl+'00');g.fillStyle=ag;g.beginPath();g.arc(b.x,cy,R2,0,7);g.fill();
   g.fillStyle='#1c164655';g.beginPath();g.ellipse(b.x,b.y,r*.95,r*.24,0,0,7);g.fill();
   drawSphere(bc,S.ball,gl,G.roll/.85,sk.r==='SSR'?now/6000:.06);g.drawImage(bc,b.x-r,cy-r,r*2,r*2);
-  for(const q of G.ring)if(q.t>0){g.globalAlpha=Math.max(0,1-q.t*1.7);g.beginPath();g.arc(q.x,q.y,20+q.t*Math.max(W,H)*1.1,0,7);g.lineWidth=26*(1-q.t)+2;g.strokeStyle=q.c;g.stroke()}g.globalAlpha=1;
-  for(const p of sh){if(p.k){g.globalAlpha=Math.min(1,p.l*1.6);g.beginPath();g.ellipse(p.x,p.y,p.r*.7*Math.abs(Math.cos(p.a))+1,p.r*.7,0,0,7);g.fillStyle='#ffd700';g.fill();g.lineWidth=3;g.strokeStyle='#8a5200';g.stroke();g.globalAlpha=1;continue}if(p.e){g.save();g.translate(p.x,p.y);g.rotate(p.a*.3);g.globalAlpha=Math.min(1,p.l*1.6);g.font=`${p.r+18}px sans-serif`;g.textAlign='center';g.fillText(p.e,0,0);g.restore();continue}g.save();g.translate(p.x,p.y);g.rotate(p.a);g.globalAlpha=Math.min(1,p.l*1.6);g.beginPath();g.moveTo(-p.r,-p.r*.6);g.lineTo(p.r*.8,-p.r*.8);g.lineTo(p.r*.3,p.r);g.closePath();g.fillStyle=p.c;g.fill();g.restore()}
+  for(const q of G.ring)if(q.t>0){g.globalAlpha=Math.max(0,.4-q.t*.7);g.beginPath();g.arc(q.x,q.y,20+q.t*Math.max(W,H)*1.1,0,7);g.lineWidth=26*(1-q.t)+2;g.strokeStyle=q.c;g.stroke()}g.globalAlpha=1;
+  for(const p of sh){if(p.k){g.globalAlpha=Math.min(1,p.l*1.6);g.beginPath();g.ellipse(p.x,p.y,p.r*.7*Math.abs(Math.cos(p.a))+1,p.r*.7,0,0,7);g.fillStyle='#ffd700';g.fill();g.lineWidth=3;g.strokeStyle='#8a5200';g.stroke();g.globalAlpha=1;continue}if(p.e){g.save();g.translate(p.x,p.y);g.rotate(p.a*.3);g.globalAlpha=Math.min(1,p.l*1.6);g.font=`${p.r+18}px sans-serif`;g.textAlign='center';g.fillText(p.e,0,0);g.restore();continue}g.save();g.translate(p.x,p.y);g.rotate(p.a);g.globalAlpha=Math.min(.9,p.l*1.6);g.beginPath();g.moveTo(-p.r,-p.r*.6);g.lineTo(p.r*.8,-p.r*.8);g.lineTo(p.r*.3,p.r);g.closePath();g.fillStyle=p.c;g.fill();g.restore()}
   if(G&&G.flash>0){g.fillStyle=`rgba(255,255,255,${G.flash})`;g.fillRect(-30,-30,W+60,H+60)}
   const big=(t,y,s,c)=>{g.font=`900 ${s}px "Hiragino Sans",sans-serif`;const k=Math.min(1,W*.9/g.measureText(t).width);g.font=`900 ${s*k}px "Hiragino Sans",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=s*.24;g.strokeStyle='#1c1646';g.strokeText(t,0,0);g.fillStyle=c;g.fillText(t,0,0)};
   if(G&&G.pop){const p=G.pop,k=p.t<.12?1.7-p.t*5.8:1;g.save();g.translate(W/2,H*.5-p.t*30);g.rotate(-.08);g.scale(k,k);g.globalAlpha=Math.min(1,(.9-p.t)*4);big(p.x,0,Math.min(76,W*.15,H*.13),'#ffd91a');g.translate(0,Math.min(76,W*.15,H*.13)*1.05);big((p.s>1?p.s+'れんぞく  ':'')+'+'+p.c+'コイン',0,Math.min(38,W*.075),'#fff');g.restore()}
@@ -1253,11 +1311,11 @@ function loop(t){
 }
 
 $('#quit').onclick=()=>home();$('#spk').onclick=model;$('#said').onclick=()=>pass(true);
-addEventListener('keydown',e=>{if(e.key===' '&&G&&!$('#said').hidden&&!$('#hud').hidden){e.preventDefault();pass(true)}});
+addEventListener('keydown',e=>{if(e.key===' '&&!e.repeat&&G&&!$('#said').hidden&&!$('#hud').hidden){e.preventDefault();pass(true)}});
 // 画面が隠れたら マイクもタイマーも止め、戻ったら続きから
 document.addEventListener('visibilitychange',()=>{if(!G||G.st==='goal'||G.st==='idle')return;
   if(document.hidden){G.hid=G.mute=true;G.muteId=(G.muteId||0)+1;stopRec();synth&&synth.cancel()}else{G.hid=G.mute=false;startRec()}status()});
-return{play,stop,idle,matches,can:!!SR,get G(){return G},get rec(){return rec},SR};
+return{play,stop,idle,matches,matchAny,near,pass,can:!!SR,get G(){return G},get rec(){return rec},SR};
 })();
 
 /* ---------- ボタン ---------- */
@@ -1270,11 +1328,11 @@ const ACT={
   ballg(d){S.ball=+d.k;save();home()},
   copy(){const t=$('#code');t.value=pack();t.select();const ok=()=>$('#mvmsg').textContent='コピーしました。メモなどに貼り付けてください。',ng=()=>$('#mvmsg').textContent='コードを長押しして、コピーしてください。';navigator.clipboard?navigator.clipboard.writeText(t.value).then(ok,ng):ng()},
   load(){let n;try{n=unpack($('#code').value)}catch(e){return $('#mvmsg').textContent='コードが正しくありません。全部コピーできているか確かめてください。'}
-    overlay(`<b class="big disp">この記録に おきかえますか？</b><p>コイン ${+n.coins}・クリア ${Object.keys(n.stars).length}コース・遊んだ日 ${+n.days}日<br><span class="small">この端末の今の記録は消え、元に戻せません。</span></p><button class="btn" data-a="close">やめておく</button><button class="btn red" data-a="load2">おきかえる</button>`);ACT.load2=()=>{S=n;save();home()}},
+    overlay(`<b class="big disp">この記録に おきかえますか？</b><p>コイン ${+n.coins}・クリア ${Object.keys(n.stars).length}コース・遊んだ日 ${+n.days}日<br><span class="small">この端末の今の記録は消え、元に戻せません。</span></p><button class="btn" data-a="close">やめておく</button><button class="btn red" data-a="load2">おきかえる</button>`);ACT.load2=()=>{S=n;save();setCalm();home()}},
   chest(){const t=today();if(t.got||!MIS.every(([,k,n])=>t[k]>=n))return;t.got=true;S.coins+=200;save();sfx.win();home();burst(innerWidth/2,innerHeight/2,200);overlay('<div style="font-size:80px;line-height:1.1">🎁</div><div class="res disp">200コイン！</div><p>きょうのミッション ぜんぶクリア。<br>ここまで できたら じゅうぶん すごい！</p><button class="btn red" data-a="home">やったー！</button>')},
-  snd(){S.sound=!S.sound;save();parent()},mic(){S.mic=!S.mic;save();parent()},
+  snd(){S.sound=!S.sound;save();parent()},mic(){S.mic=!S.mic;save();parent()},voice(){S.mic=true;save();home()},calm(){S.calm=!S.calm;setCalm();save();parent()},
   reset(){overlay('<b>ほんとうに けしますか？</b><p class="small">おぼえた記録、コイン、ボールが全部消えます。元には戻せません。</p><button class="btn" data-a="parent">やめておく</button><button class="btn red" data-a="reset2">ぜんぶ けす</button>')},
-  reset2(){S=fresh();save();home()}
+  reset2(){S=fresh();save();setCalm();home()}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;if(!['say','pull','again'].includes(a))sfx.tap();ACT[a](b.dataset)});
 home();
